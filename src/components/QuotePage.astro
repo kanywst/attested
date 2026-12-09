@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Actions from './Actions.astro';
 import Reading from './Reading.astro';
 import Row from './Row.astro';
-import { fields, href, people, portrait, quotes, t, type Locale, type Quote } from '../lib/site';
+import { fields, people, portrait, quotes, t, type Locale, type Quote } from '../lib/site';
 
 interface Props {
   q: Quote;
@@ -18,11 +17,8 @@ const desc = `${q.text[locale]} — ${p.name[locale]}`;
 ---
 
 <Base locale={locale} path={`q/${q.id}/`} title={p.name[locale]} description={desc} image={portrait(p.slug)} current="quotes">
-  <section class="reader reader-single">
-    <div class="stage" data-stage>
-      <Reading q={q} locale={locale} heading />
-    </div>
-    <Actions locale={locale} browse={false} />
+  <section class="reader">
+    <Reading q={q} locale={locale} heading />
   </section>
   {same.length > 0 && (
     <section class="more">
@@ -44,19 +40,4 @@ const desc = `${q.text[locale]} — ${p.name[locale]}`;
       </ol>
     </section>
   )}
-  <p class="back">
-    <a href={`${href(locale)}#quotes`}>{s.allQuotes}</a>
-  </p>
-  <script>
-    import '../scripts/reader';
-    import { favorites, toggleFavorite } from '../scripts/store';
-    // Hearts on the related rows below the reader.
-    const sync = () => {
-      const favs = favorites();
-      document.querySelectorAll<HTMLElement>('.row').forEach((r) => r.querySelector('.fav')!.setAttribute('aria-pressed', String(favs.has(r.dataset.id!))));
-    };
-    document.querySelectorAll<HTMLElement>('.row').forEach((r) => r.querySelector('.fav')!.addEventListener('click', () => toggleFavorite(r.dataset.id!)));
-    document.addEventListener('attested:favs', sync);
-    sync();
-  </script>
 </Base>
