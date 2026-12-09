@@ -30,7 +30,7 @@
   "alan-turing": {
     "file": "Alan_turing_header.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Alan_turing_header.jpg",
-    "author": "Elliott &amp; Fry",
+    "author": "Elliott & Fry",
     "license": "Public domain",
     "licenseUrl": null
   },
@@ -51,7 +51,7 @@
   "antoine-de-saint-exupery": {
     "file": "Antoine_de_Saint-Euxpery_(1920).jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Antoine_de_Saint-Euxpery_(1920).jpg",
-    "author": "Unknown authorUnknown author",
+    "author": "Unknown author",
     "license": "Public domain",
     "licenseUrl": null
   },
@@ -65,7 +65,7 @@
   "bruce-lee": {
     "file": "Bruce_Lee_as_Chen_Zhen_(4x5_cropped).jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Bruce_Lee_as_Chen_Zhen_(4x5_cropped).jpg",
-    "author": "National General Pictures (original photo); uploaded by User:999real, cropped by User:Wabbuh",
+    "author": "National General Pictures (original photo); uploaded by User:999real , cropped by User:Wabbuh",
     "license": "Public domain",
     "licenseUrl": null
   },
@@ -79,7 +79,7 @@
   "charles-eames": {
     "file": "Charles_Eames_in_Arts_&_Architecture,_January_1945_(page_41_crop).jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Charles_Eames_in_Arts_%26_Architecture,_January_1945_(page_41_crop).jpg",
-    "author": "Herbert Matter [1]",
+    "author": "Herbert Matter",
     "license": "Public domain",
     "licenseUrl": null
   },
@@ -114,14 +114,14 @@
   "eleanor-roosevelt": {
     "file": "Eleanor_Roosevelt_at_the_United_Nations,_circa_1946-1947_(3x4_cropped).jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Eleanor_Roosevelt_at_the_United_Nations,_circa_1946-1947_(3x4_cropped).jpg",
-    "author": "FDR Presidential Library &amp; Museum",
+    "author": "FDR Presidential Library & Museum",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
   },
   "emily-dickinson": {
     "file": "Black-white_photograph_of_Emily_Dickinson2.png",
     "page": "https://commons.wikimedia.org/wiki/File:Black-white_photograph_of_Emily_Dickinson2.png",
-    "author": "Unknown authorUnknown author",
+    "author": "Unknown author",
     "license": "Public domain",
     "licenseUrl": null
   },
@@ -163,7 +163,7 @@
   "katsushika-hokusai": {
     "file": "Hokusai_as_an_old_man.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Hokusai_as_an_old_man.jpg",
-    "author": "missing name",
+    "author": "National Museum of Asian Art, Smithsonian Institution",
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
@@ -184,14 +184,14 @@
   "ludwig-mies-van-der-rohe": {
     "file": "Ludwig_Mies_van_der_Rohe_in_Arts_&_Architecture,_June_1960_issue.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Ludwig_Mies_van_der_Rohe_in_Arts_%26_Architecture,_June_1960_issue.jpg",
-    "author": "Unknown authorUnknown author",
+    "author": "Unknown author",
     "license": "Public domain",
     "licenseUrl": null
   },
   "mahatma-gandhi": {
     "file": "Mahatma-Gandhi,_studio,_1931.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi,_studio,_1931.jpg",
-    "author": "Elliott &amp; Fry",
+    "author": "Elliott & Fry",
     "license": "Public domain",
     "licenseUrl": null
   },
@@ -261,7 +261,7 @@
   "nelson-mandela": {
     "file": "Nelson_Mandela_1994.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg",
-    "author": "Kingkongphoto &amp; www.celebrity-photos.com from Laurel",
+    "author": "Kingkongphoto & www.celebrity-photos.com from Laurel",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   },
@@ -275,14 +275,14 @@
   "pablo-picasso": {
     "file": "Pablo_picasso_1.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Pablo_picasso_1.jpg",
-    "author": "Argentina. Revista Vea y Lea",
+    "author": "Argentina . Revista Vea y Lea",
     "license": "Public domain",
     "licenseUrl": null
   },
   "pele": {
     "file": "Pele_con_brasil_(cropped).jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Pele_con_brasil_(cropped).jpg",
-    "author": "Unknown authorUnknown author",
+    "author": "Unknown author",
     "license": "Public domain",
     "licenseUrl": null
   },
@@ -338,7 +338,7 @@
   "sun-tzu": {
     "file": "吴司马孙武.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:%E5%90%B4%E5%8F%B8%E9%A9%AC%E5%AD%99%E6%AD%A6.jpg",
-    "author": "Unknown authorUnknown author",
+    "author": "Unknown author",
     "license": "Public domain",
     "licenseUrl": null
   },
@@ -359,7 +359,7 @@
   "winston-churchill": {
     "file": "Sir_Winston_Churchill_-_19086236948_(restored).jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_-_19086236948_(restored).jpg",
-    "author": "Unknown",
+    "author": "Unknown author",
     "license": "Public domain",
     "licenseUrl": null
   }

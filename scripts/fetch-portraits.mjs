@@ -45,7 +45,21 @@ async function leadImage(title) {
   return page.pageimage;
 }
 
-const strip = (html = '') => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+/** Commons metadata is HTML; reduce it to one clean line of text. */
+function strip(html = '') {
+  let t = html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&(#\d+|\w+);/g, (m, e) => (e[0] === '#' ? String.fromCodePoint(Number(e.slice(1))) : (ENTITIES[e] ?? m)))
+    .replace(/\[\d+\]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // Templates render "Unknown author" twice (visible text plus a hidden label).
+  const half = t.length / 2;
+  if (Number.isInteger(half) && t.slice(0, half) === t.slice(half)) t = t.slice(0, half);
+  t = t.replace(/^(.+?)\s*\1$/, '$1');
+  return /^(missing name|unknown)$/i.test(t) ? '' : t;
+}
 
 /** Commons file info: a 640px rendition and its licence metadata. */
 async function commons(file) {
@@ -64,7 +78,7 @@ async function commons(file) {
     url: info.thumburl ?? info.url,
     file,
     page: info.descriptionurl,
-    author: strip(m.Artist?.value) || 'Unknown',
+    author: strip(m.Artist?.value) || 'Unknown author',
     license,
     licenseUrl: m.LicenseUrl?.value ?? null,
   };
@@ -103,6 +117,7 @@ for (const p of people.values()) {
       .webp({ quality: 74 })
       .toFile(target);
     delete meta.url;
+    if (p.credit) meta.author = p.credit;
     credits[p.slug] = meta;
     console.log(`wrote: ${p.slug}  (${meta.license})`);
   } catch (err) {

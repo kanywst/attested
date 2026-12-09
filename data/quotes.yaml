@@ -10,6 +10,7 @@
 #   wikiquote_ja  optional Japanese Wikiquote title; Japanese originals are
 #              checked against it too
 #   focus      optional {x, y, zoom} portrait crop; see scripts/fetch-portraits.mjs
+#   credit     optional portrait author when Commons has none
 #   image      optional Commons file name overriding the Wikipedia lead image
 #
 # quotes: one entry per quote, attached to a person.
@@ -171,6 +172,7 @@ people:
     wikiquote: Hokusai
     focus: { x: 0.5, y: 0.2, zoom: 3 }
     wikiquote_ja: 葛飾北斎
+    credit: National Museum of Asian Art, Smithsonian Institution
   - slug: leonardo-da-vinci
     name: { en: Leonardo da Vinci, ja: レオナルド・ダ・ヴィンチ }
     field: art

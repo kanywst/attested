@@ -10,6 +10,7 @@ export interface Person {
   wikiquote: string;
   wikiquote_ja?: string;
   image?: string;
+  credit?: string;
   focus?: { x: number; y: number; zoom?: number };
 }
 export interface Quote {
