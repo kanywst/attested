@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import { load, ROOT } from './lib/data.mjs';
 
 const CACHE = join(ROOT, '.cache', 'wikiquote');
-const UA = 'verbatim-verify/0.1 (https://github.com/0-draft/verbatim)';
+const UA = 'attested-verify/0.1 (https://github.com/0-draft/attested)';
 const REFRESH = process.argv.includes('--refresh');
 const VERBOSE = process.argv.includes('--verbose');
 mkdirSync(CACHE, { recursive: true });

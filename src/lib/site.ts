@@ -75,7 +75,7 @@ export function wikiquoteUrl(q: Quote) {
 
 export const t = {
   en: {
-    site: 'Verbatim',
+    site: 'Attested',
     sep: ', ',
     tagline: 'Sayings from scientists, artists, athletes and leaders, each traced to where it was said.',
     nav: { quotes: 'Quotes', people: 'People', about: 'About' },
@@ -123,7 +123,7 @@ export const t = {
     home: 'Go to all quotes',
   },
   ja: {
-    site: 'Verbatim',
+    site: 'Attested',
     sep: '、',
     tagline: '科学者、芸術家、アスリート、指導者たちの言葉。どれも、どこで語られたかまで確かめてあります。',
     nav: { quotes: '名言', people: '人物', about: 'このサイトについて' },

@@ -64,5 +64,5 @@ document.addEventListener('keydown', (e) => {
 for (const r of rows) {
   r.querySelector('.fav')!.addEventListener('click', () => toggleFavorite(r.dataset.id!));
 }
-document.addEventListener('verbatim:favs', apply);
+document.addEventListener('attested:favs', apply);
 apply();

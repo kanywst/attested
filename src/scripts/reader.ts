@@ -116,7 +116,7 @@ if (bar) {
     else if (act === 'share') share();
     else if (act === 'image') image();
   });
-  document.addEventListener('verbatim:favs', syncFav);
+  document.addEventListener('attested:favs', syncFav);
   syncFav();
 
   const today = document.querySelector('[data-today]');

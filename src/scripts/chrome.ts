@@ -5,7 +5,7 @@ document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
   const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   root.dataset.theme = dark ? 'light' : 'dark';
   try {
-    localStorage.setItem('verbatim:theme', root.dataset.theme);
+    localStorage.setItem('attested:theme', root.dataset.theme);
   } catch {}
 });
 
@@ -13,6 +13,6 @@ document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
 // page opens in that language next time. Nothing is guessed from the browser.
 document.querySelector<HTMLAnchorElement>('a[data-lang]')?.addEventListener('click', (e) => {
   try {
-    localStorage.setItem('verbatim:lang', (e.currentTarget as HTMLElement).dataset.lang!);
+    localStorage.setItem('attested:lang', (e.currentTarget as HTMLElement).dataset.lang!);
   } catch {}
 });

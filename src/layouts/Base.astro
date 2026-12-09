@@ -50,7 +50,7 @@ const og = new URL(image ?? asset('og.png'), Astro.site).href;
     <script is:inline>
       // Before first paint, so a stored theme never flashes the other one.
       try {
-        const theme = localStorage.getItem('verbatim:theme');
+        const theme = localStorage.getItem('attested:theme');
         if (theme) document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
@@ -59,7 +59,7 @@ const og = new URL(image ?? asset('og.png'), Astro.site).href;
     <a class="skip" href="#main">{locale === 'en' ? 'Skip to content' : '本文へ移動'}</a>
     <header class="masthead">
       <a class="wordmark" href={href(locale)} aria-label={s.site}>
-        <span class="wordmark-en">Verbatim</span>
+        <span class="wordmark-en">Attested</span>
       </a>
       <nav aria-label={locale === 'en' ? 'Main' : 'メイン'}>
         <a href={href(locale)} aria-current={current === 'quotes' ? 'page' : undefined}>{s.nav.quotes}</a>
@@ -92,7 +92,7 @@ const og = new URL(image ?? asset('og.png'), Astro.site).href;
       <p>
         <a href={href(locale, 'about/')}>{s.nav.about}</a>
         <span aria-hidden="true">/</span>
-        <a href="https://github.com/0-draft/verbatim">GitHub</a>
+        <a href="https://github.com/0-draft/attested">GitHub</a>
       </p>
     </footer>
     <script>
