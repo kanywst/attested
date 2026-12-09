@@ -98,7 +98,7 @@ export async function saveCard(o: { text: string; name: string; source: string; 
   if (!blob) return;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `sourced-${o.id}.png`;
+  a.download = `verbatim-${o.id}.png`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }

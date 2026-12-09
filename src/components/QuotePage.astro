@@ -58,7 +58,7 @@ const desc = `${q.text[locale]} — ${p.name[locale]}`;
       document.querySelectorAll<HTMLElement>('.row').forEach((r) => r.querySelector('.fav')!.setAttribute('aria-pressed', String(favs.has(r.dataset.id!))));
     };
     document.querySelectorAll<HTMLElement>('.row').forEach((r) => r.querySelector('.fav')!.addEventListener('click', () => toggleFavorite(r.dataset.id!)));
-    document.addEventListener('sourced:favs', sync);
+    document.addEventListener('verbatim:favs', sync);
     sync();
   </script>
 </Base>

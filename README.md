@@ -1,8 +1,8 @@
-# Sourced
+# Verbatim
 
 Sayings from scientists, philosophers, writers, artists, musicians, film makers, founders, engineers, athletes, leaders, designers and strategists, each shown with a portrait and traced to where it was said. English by default, Japanese at `/ja/`.
 
-Site: <https://0-draft.github.io/sourced/> ([日本語](https://0-draft.github.io/sourced/ja/))
+Site: <https://0-draft.github.io/verbatim/> ([日本語](https://0-draft.github.io/verbatim/ja/))
 
 ## What makes it different
 

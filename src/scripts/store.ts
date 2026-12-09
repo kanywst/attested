@@ -1,5 +1,5 @@
 // Favorites and preferences live in localStorage; nothing leaves the browser.
-const FAVS = 'sourced:favs';
+const FAVS = 'verbatim:favs';
 
 export function favorites(): Set<string> {
   try {
@@ -17,7 +17,7 @@ export function toggleFavorite(id: string): boolean {
   try {
     localStorage.setItem(FAVS, JSON.stringify([...favs]));
   } catch {}
-  document.dispatchEvent(new CustomEvent('sourced:favs', { detail: { id, on } }));
+  document.dispatchEvent(new CustomEvent('verbatim:favs', { detail: { id, on } }));
   return on;
 }
 
