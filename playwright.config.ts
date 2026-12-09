@@ -13,7 +13,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npx astro preview --ignore-lock --port 4331 --host 127.0.0.1',
-    url: 'http://127.0.0.1:4331/attested/',
+    url: 'http://127.0.0.1:4331/commonplace/',
     reuseExistingServer: !process.env.CI,
   },
 });

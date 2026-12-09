@@ -67,8 +67,8 @@ jobs:
             REPO: ${{ github.repository }}
             PR: ${{ github.event.pull_request.number }}
 
-            Attested is a bilingual (English default, Japanese at /ja/) static Astro site of
-            quotations. Its promise is that every quote is attested: found on the person's
+            Commonplace is a bilingual (English default, Japanese at /ja/) static Astro site of
+            quotations. Its promise is that every quote is traced to its source: found on the person's
             English Wikiquote page, with a source, and not under a Disputed, Misattributed
             or "Quotes about" heading. Read README.md first.
 
