@@ -1,10 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Actions from './Actions.astro';
-import Keys from './Keys.astro';
 import Reading from './Reading.astro';
 import Row from './Row.astro';
-import { fieldOrder, fields, people, quotes, t, type Locale } from '../lib/site';
+import { fieldOrder, fields, href, people, quotes, t, type Locale } from '../lib/site';
 
 interface Props {
   locale: Locale;
@@ -16,15 +14,14 @@ const ordered = fieldOrder.flatMap(byField);
 ---
 
 <Base locale={locale} path="" current="quotes">
-  <section class="reader" aria-label={locale === 'en' ? 'Quote of the day' : '今日の言葉'}>
-    <p class="today" data-today></p>
+  <section class="reader" aria-label={s.today}>
     <div class="stage" data-stage>
       {ordered.map((q, i) => (
         <Reading q={q} locale={locale} hidden={i !== 0} />
       ))}
     </div>
     <script is:inline>
-      // Pick today's quote before paint so the first one never flashes.
+      // Pick today's quote before paint so another one never flashes.
       (() => {
         const all = [...document.querySelectorAll('[data-stage] > .reading')];
         const d = new Date();
@@ -37,56 +34,40 @@ const ordered = fieldOrder.flatMap(byField);
         if (img) img.loading = 'eager';
       })();
     </script>
-    <Actions locale={locale} />
+    <nav class="step" aria-label={s.browse}>
+      <button type="button" data-step="-1" title="←">
+        {s.prev}
+      </button>
+      <button type="button" data-step="1" title="→">
+        {s.next}
+      </button>
+      <a data-here href={href(locale, `q/${ordered[0].id}/`)}>
+        {s.link}
+      </a>
+    </nav>
   </section>
 
-  <section class="index" id="quotes" aria-label={locale === 'en' ? 'All quotes' : 'すべての言葉'}>
-    <header class="index-head">
-      <ul class="fields" aria-label={locale === 'en' ? 'Fields' : '分野'}>
+  <section class="index" id="quotes" aria-label={s.allQuotes}>
+    <ul class="fields" aria-label={s.fields}>
+      <li>
+        <button type="button" data-field="" aria-pressed="true">
+          {s.all}
+        </button>
+      </li>
+      {fieldOrder.map((f) => (
         <li>
-          <button type="button" data-field="" aria-pressed="true">
-            {s.all}
-            <sup>{quotes.length}</sup>
+          <button type="button" data-field={f} aria-pressed="false">
+            {fields[f][locale]}
           </button>
         </li>
-        {fieldOrder.map((f) => (
-          <li>
-            <button type="button" data-field={f} aria-pressed="false">
-              {fields[f][locale]}
-              <sup>{byField(f).length}</sup>
-            </button>
-          </li>
-        ))}
-        <li>
-          <button type="button" data-field="__fav" aria-pressed="false">
-            {s.favorites}
-            <sup data-fav-count>0</sup>
-          </button>
-        </li>
-      </ul>
-      <div class="find">
-        <label class="vh" for="search">
-          {s.searchLabel}
-        </label>
-        <input id="search" type="search" placeholder={s.searchLabel} autocomplete="off" spellcheck="false" data-search />
-        <p class="count" aria-live="polite" data-count data-template={s.count(999)}>
-          {s.count(quotes.length)}
-        </p>
-      </div>
-    </header>
+      ))}
+    </ul>
     <ol class="rows" data-rows>
       {ordered.map((q) => (
         <Row q={q} locale={locale} />
       ))}
     </ol>
-    <p class="empty" data-empty hidden>
-      {s.empty}
-    </p>
-    <p class="empty" data-empty-fav hidden>
-      {s.emptyFavs}
-    </p>
   </section>
-  <Keys locale={locale} />
   <script>
     import '../scripts/reader';
     import '../scripts/list';

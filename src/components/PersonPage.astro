@@ -54,14 +54,4 @@ const credit = portraitCredits[p.slug];
       <Row q={q} locale={locale} />
     ))}
   </ol>
-  <script>
-    import { favorites, toggleFavorite } from '../scripts/store';
-    const sync = () => {
-      const favs = favorites();
-      document.querySelectorAll<HTMLElement>('.row').forEach((r) => r.querySelector('.fav')!.setAttribute('aria-pressed', String(favs.has(r.dataset.id!))));
-    };
-    document.querySelectorAll<HTMLElement>('.row').forEach((r) => r.querySelector('.fav')!.addEventListener('click', () => toggleFavorite(r.dataset.id!)));
-    document.addEventListener('attested:favs', sync);
-    sync();
-  </script>
 </Base>

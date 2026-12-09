@@ -1,45 +1,22 @@
 ---
-// A quote in the list: portrait, words, who, where.
-import { fields, href, people, portrait, render, t, type Locale, type Quote } from '../lib/site';
+// A quote in a list: the words, then who said them.
+import { href, people, portrait, render, type Locale, type Quote } from '../lib/site';
 
 interface Props {
   q: Quote;
   locale: Locale;
 }
 const { q, locale } = Astro.props;
-const s = t[locale];
 const p = people.get(q.person)!;
-const { main, original } = render(q, locale);
-// Everything a search box query might hit, in both languages.
-const haystack = [q.text.en, q.text.ja, p.name.en, p.name.ja, fields[p.field].en, fields[p.field].ja, q.source[locale], ...q.topics].join(' ').toLowerCase();
+const { main } = render(q, locale);
 ---
 
-<li class="row" data-id={q.id} data-field={p.field} data-search={haystack}>
-  <img class="face" src={portrait(p.slug)} alt="" width="56" height="56" loading="lazy" decoding="async" />
-  <div class="row-body">
-    <blockquote lang={locale}>
-      <p>
-        <a href={href(locale, `q/${q.id}/`)}>{main}</a>
-      </p>
-    </blockquote>
-    {original && (
-      <p class="row-original" lang={original.lang}>
-        {original.text}
-      </p>
-    )}
-    <p class="row-who">
-      <a href={href(locale, `people/${p.slug}/`)}>{p.name[locale]}</a>
-      <span>{q.source[locale]}</span>
-    </p>
-  </div>
-  <button class="fav" type="button" data-fav={q.id} aria-pressed="false" aria-label={`${s.fav}: ${p.name[locale]}`}>
-    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-      <path
-        d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linejoin="round"
-      ></path>
-    </svg>
-  </button>
+<li class="row" data-id={q.id} data-field={p.field}>
+  <a class="row-said" href={href(locale, `q/${q.id}/`)} lang={locale}>
+    {main}
+  </a>
+  <p class="row-who">
+    <img src={portrait(p.slug)} alt="" width="28" height="28" loading="lazy" decoding="async" />
+    {p.name[locale]}
+  </p>
 </li>

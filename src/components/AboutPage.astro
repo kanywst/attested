@@ -58,18 +58,6 @@ const credits = [...people.values()].map((p) => ({ p, c: portraitCredits[p.slug]
       ))}
     </ul>
 
-    <h2>{en ? 'Keyboard' : 'キーボード'}</h2>
-    <dl class="keylist">
-      {s.keyList.map(([k, v]) => (
-        <div>
-          <dt>
-            <kbd>{k}</kbd>
-          </dt>
-          <dd>{v}</dd>
-        </div>
-      ))}
-    </dl>
-
     <h2>{en ? 'Portraits' : '肖像'}</h2>
     <p>
       {en

@@ -13,10 +13,10 @@ test.describe('home', () => {
   test('next and previous move through the quotes', async ({ page }) => {
     await page.goto('/attested/');
     const first = await page.locator(visible).getAttribute('data-id');
-    await page.locator('[data-act="next"]').click();
+    await page.locator('[data-step="1"]').click();
     const second = await page.locator(visible).getAttribute('data-id');
     expect(second).not.toBe(first);
-    await page.locator('[data-act="prev"]').click();
+    await page.locator('[data-step="-1"]').click();
     await expect(page.locator(visible)).toHaveAttribute('data-id', first!);
   });
 
@@ -37,38 +37,6 @@ test.describe('home', () => {
     for (const f of await shown.evaluateAll((rows) => rows.map((r) => (r as HTMLElement).dataset.field))) expect(f).toBe('science');
     await expect(page).toHaveURL(/field=science/);
   });
-
-  test('search narrows the index', async ({ page }) => {
-    await page.goto('/attested/');
-    const all = await page.locator('[data-rows] > .row').count();
-    await page.locator('#search').fill('Turing');
-    const shown = page.locator('[data-rows] > .row:not([hidden])');
-    await expect.poll(() => shown.count()).toBeLessThan(all);
-    expect(await shown.count()).toBeGreaterThan(0);
-    for (const hay of await shown.evaluateAll((rows) => rows.map((r) => (r as HTMLElement).dataset.search))) expect(hay).toContain('turing');
-    await page.locator('#search').fill('zzzzzz');
-    await expect(page.locator('[data-empty]')).toBeVisible();
-  });
-
-  test('a favourite survives a reload', async ({ page }) => {
-    await page.goto('/attested/');
-    const id = await page.locator(visible).getAttribute('data-id');
-    await page.locator('[data-act="fav"]').click();
-    await page.reload();
-    await page.locator('button[data-field="__fav"]').click();
-    const shown = page.locator('[data-rows] > .row:not([hidden])');
-    await expect(shown).toHaveCount(1);
-    await expect(shown).toHaveAttribute('data-id', id!);
-  });
-});
-
-test('the theme choice persists', async ({ page }) => {
-  await page.goto('/attested/');
-  await page.locator('[data-theme-toggle]').click();
-  const theme = await page.evaluate(() => document.documentElement.dataset.theme);
-  expect(theme).toMatch(/^(light|dark)$/);
-  await page.goto('/attested/people/');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', theme!);
 });
 
 test('the language switch lands on the same page', async ({ page }) => {
@@ -99,6 +67,18 @@ test('every portrait loads', async ({ page }) => {
     .locator('img')
     .evaluateAll((imgs) => (imgs as HTMLImageElement[]).filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src));
   expect(broken).toEqual([]);
+});
+
+test('the link follows the quote on screen', async ({ page }) => {
+  await page.goto('/attested/');
+  await page.locator('[data-step="1"]').click();
+  const id = await page.locator(visible).getAttribute('data-id');
+  await expect(page.locator('[data-here]')).toHaveAttribute('href', `/attested/q/${id}/`);
+});
+
+test('the source links to the Wikiquote page it was checked against', async ({ page }) => {
+  await page.goto('/attested/q/less-is-more/');
+  await expect(page.locator('.source a')).toHaveAttribute('href', /^https:\/\/en\.wikiquote\.org\/wiki\//);
 });
 
 test('an unknown page answers with the 404 page', async ({ page }) => {

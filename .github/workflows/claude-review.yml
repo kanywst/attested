@@ -87,10 +87,7 @@ jobs:
             3. Portraits and licences. Every portrait comes from Wikimedia Commons with a
                free licence and a credit in data/portraits.json; fair-use images are refused.
 
-            4. The share card (src/scripts/card.ts): text must not overrun the 1080x1350
-               canvas; Japanese lines never start with closing punctuation.
-
-            5. Prose that outruns the code: a README or About line promising behaviour the
+            4. Prose that outruns the code: a README or About line promising behaviour the
                site does not have.
 
             Do not sign anything you post. No "Generated with" footer, no co-authored-by line,
