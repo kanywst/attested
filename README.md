@@ -2,7 +2,7 @@
 
 Sayings from scientists, philosophers, writers, artists, musicians, film makers, founders, engineers, athletes, leaders, designers and strategists, each shown with a portrait and traced to where it was said. English by default, Japanese at `/ja/`. In scholarship, a saying is attested when it is found in a real source; that is the bar for every quote here.
 
-Site: <https://0-draft.github.io/attested/> ([日本語](https://0-draft.github.io/attested/ja/))
+Site: <https://kanywst.github.io/attested/> ([日本語](https://kanywst.github.io/attested/ja/))
 
 ## What makes it different
 
