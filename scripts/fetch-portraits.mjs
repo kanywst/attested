@@ -37,9 +37,15 @@ async function json(url) {
 /** Lead image file name of an English Wikipedia article. */
 async function leadImage(title) {
   const u = new URL('https://en.wikipedia.org/w/api.php');
-  Object.entries({ action: 'query', prop: 'pageimages', piprop: 'name', titles: title.replace(/_/g, ' '), redirects: 1, format: 'json', formatversion: 2 }).forEach(([k, v]) =>
-    u.searchParams.set(k, v)
-  );
+  Object.entries({
+    action: 'query',
+    prop: 'pageimages',
+    piprop: 'name',
+    titles: title.replace(/_/g, ' '),
+    redirects: 1,
+    format: 'json',
+    formatversion: 2,
+  }).forEach(([k, v]) => u.searchParams.set(k, v));
   const page = (await json(u)).query.pages[0];
   if (!page?.pageimage) throw new Error(`no lead image on ${title}`);
   return page.pageimage;
@@ -64,9 +70,15 @@ function strip(html = '') {
 /** Commons file info: a 640px rendition and its licence metadata. */
 async function commons(file) {
   const u = new URL('https://commons.wikimedia.org/w/api.php');
-  Object.entries({ action: 'query', prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: 640, titles: `File:${file}`, format: 'json', formatversion: 2 }).forEach(([k, v]) =>
-    u.searchParams.set(k, v)
-  );
+  Object.entries({
+    action: 'query',
+    prop: 'imageinfo',
+    iiprop: 'url|extmetadata',
+    iiurlwidth: 640,
+    titles: `File:${file}`,
+    format: 'json',
+    formatversion: 2,
+  }).forEach(([k, v]) => u.searchParams.set(k, v));
   const page = (await json(u)).query.pages[0];
   const info = page?.imageinfo?.[0];
   // A file missing from Commons is a local en.wikipedia upload, i.e. fair use.
@@ -110,12 +122,14 @@ for (const p of people.values()) {
       const { width, height } = m.autoOrient ?? m;
       const size = Math.round(Math.min(width, height) / (p.focus.zoom ?? 1));
       const clamp = (v, max) => Math.max(0, Math.min(Math.round(v), max));
-      image.extract({ left: clamp(p.focus.x * width - size / 2, width - size), top: clamp(p.focus.y * height - size / 2, height - size), width: size, height: size });
+      image.extract({
+        left: clamp(p.focus.x * width - size / 2, width - size),
+        top: clamp(p.focus.y * height - size / 2, height - size),
+        width: size,
+        height: size,
+      });
     }
-    await image
-      .resize(320, 320, { fit: 'cover', position: sharp.strategy.attention })
-      .webp({ quality: 74 })
-      .toFile(target);
+    await image.resize(320, 320, { fit: 'cover', position: sharp.strategy.attention }).webp({ quality: 74 }).toFile(target);
     delete meta.url;
     if (p.credit) meta.author = p.credit;
     credits[p.slug] = meta;
@@ -125,6 +139,10 @@ for (const p of people.values()) {
     console.error(`failed: ${p.slug}: ${err.message}`);
   }
 }
-const sorted = Object.fromEntries(Object.entries(credits).filter(([k]) => people.has(k)).sort(([a], [b]) => a.localeCompare(b)));
+const sorted = Object.fromEntries(
+  Object.entries(credits)
+    .filter(([k]) => people.has(k))
+    .sort(([a], [b]) => a.localeCompare(b)),
+);
 writeFileSync(CREDITS, `${JSON.stringify(sorted, null, 2)}\n`);
 process.exit(failed ? 1 : 0);

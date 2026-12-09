@@ -19,39 +19,51 @@ const btn = (name: keyof typeof icon) => icon[name];
 ---
 
 <div class="actions" role="toolbar" aria-label={locale === 'en' ? 'Quote actions' : '言葉の操作'}>
-  {
-    browse && (
-      <div class="actions-move">
-        <button type="button" data-act="prev" title={`${s.prev} (←)`}>
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d={btn('prev')} /></svg>
-          <span class="vh">{s.prev}</span>
-        </button>
-        <button type="button" data-act="next" title={`${s.next} (→)`}>
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d={btn('next')} /></svg>
-          <span class="vh">{s.next}</span>
-        </button>
-        <button type="button" data-act="shuffle" title={`${s.shuffle} (r)`}>
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d={btn('shuffle')} /></svg>
-          <span>{s.shuffle}</span>
-        </button>
-      </div>
-    )
-  }
+  {browse && (
+    <div class="actions-move">
+      <button type="button" data-act="prev" title={`${s.prev} (←)`}>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <path d={btn('prev')} />
+        </svg>
+        <span class="vh">{s.prev}</span>
+      </button>
+      <button type="button" data-act="next" title={`${s.next} (→)`}>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <path d={btn('next')} />
+        </svg>
+        <span class="vh">{s.next}</span>
+      </button>
+      <button type="button" data-act="shuffle" title={`${s.shuffle} (r)`}>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+          <path d={btn('shuffle')} />
+        </svg>
+        <span>{s.shuffle}</span>
+      </button>
+    </div>
+  )}
   <div class="actions-keep">
     <button type="button" data-act="fav" aria-pressed="false" title={`${s.fav} (f)`}>
-      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d={btn('fav')} /></svg>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <path d={btn('fav')} />
+      </svg>
       <span class="vh">{s.fav}</span>
     </button>
     <button type="button" data-act="copy" title={`${s.copy} (c)`}>
-      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d={btn('copy')} /></svg>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <path d={btn('copy')} />
+      </svg>
       <span>{s.copy}</span>
     </button>
     <button type="button" data-act="share">
-      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d={btn('share')} /></svg>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <path d={btn('share')} />
+      </svg>
       <span>{s.share}</span>
     </button>
     <button type="button" data-act="image">
-      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d={btn('image')} /></svg>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <path d={btn('image')} />
+      </svg>
       <span>{s.image}</span>
     </button>
   </div>

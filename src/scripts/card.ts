@@ -3,7 +3,7 @@ const W = 1080;
 const H = 1350;
 const M = 96;
 
-function lines(ctx: CanvasRenderingContext2D, text: string, width: number, ja: boolean): string[] {
+export function lines(ctx: CanvasRenderingContext2D, text: string, width: number, ja: boolean): string[] {
   const out: string[] = [];
   if (ja) {
     // Character by character. Closing punctuation never starts a line:
@@ -39,7 +39,11 @@ function lines(ctx: CanvasRenderingContext2D, text: string, width: number, ja: b
 export async function saveCard(o: { text: string; name: string; source: string; portrait: string; url: string; id: string; ja: boolean }) {
   const serif = o.ja ? '"Shippori Mincho B1", serif' : '"Bodoni Moda Variable", Didot, serif';
   const sans = o.ja ? '"Zen Kaku Gothic New", sans-serif' : '"Schibsted Grotesk Variable", sans-serif';
-  await Promise.all([document.fonts.load(`500 48px ${serif}`, o.text), document.fonts.load(`500 32px ${sans}`, o.name + o.source), document.fonts.load('500 44px "Bodoni Moda Variable"', 'Attested.“')]);
+  await Promise.all([
+    document.fonts.load(`500 48px ${serif}`, o.text),
+    document.fonts.load(`500 32px ${sans}`, o.name + o.source),
+    document.fonts.load('500 44px "Bodoni Moda Variable"', 'Attested.“'),
+  ]);
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;

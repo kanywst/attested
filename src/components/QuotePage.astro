@@ -24,31 +24,29 @@ const desc = `${q.text[locale]} — ${p.name[locale]}`;
     </div>
     <Actions locale={locale} browse={false} />
   </section>
-  {
-    same.length > 0 && (
-      <section class="more">
-        <h2>{s.morefrom(p.name[locale])}</h2>
-        <ol class="rows">
-          {same.map((o) => (
-            <Row q={o} locale={locale} />
-          ))}
-        </ol>
-      </section>
-    )
-  }
-  {
-    near.length > 0 && (
-      <section class="more">
-        <h2>{s.inField(fields[p.field][locale])}</h2>
-        <ol class="rows">
-          {near.map((o) => (
-            <Row q={o} locale={locale} />
-          ))}
-        </ol>
-      </section>
-    )
-  }
-  <p class="back"><a href={`${href(locale)}#quotes`}>{s.allQuotes}</a></p>
+  {same.length > 0 && (
+    <section class="more">
+      <h2>{s.morefrom(p.name[locale])}</h2>
+      <ol class="rows">
+        {same.map((o) => (
+          <Row q={o} locale={locale} />
+        ))}
+      </ol>
+    </section>
+  )}
+  {near.length > 0 && (
+    <section class="more">
+      <h2>{s.inField(fields[p.field][locale])}</h2>
+      <ol class="rows">
+        {near.map((o) => (
+          <Row q={o} locale={locale} />
+        ))}
+      </ol>
+    </section>
+  )}
+  <p class="back">
+    <a href={`${href(locale)}#quotes`}>{s.allQuotes}</a>
+  </p>
   <script>
     import '../scripts/reader';
     import { favorites, toggleFavorite } from '../scripts/store';

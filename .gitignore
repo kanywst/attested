@@ -4,3 +4,6 @@ dist/
 .astro/
 .DS_Store
 .playwright-mcp/
+coverage/
+playwright-report/
+test-results/

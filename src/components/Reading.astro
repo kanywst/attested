@@ -32,30 +32,40 @@ const Tag = heading ? 'h1' : 'div';
     <img src={portrait(p.slug)} alt="" width="320" height="320" loading={hidden ? 'lazy' : 'eager'} decoding="async" />
   </a>
   <div class="words">
-    {locale === 'en' && <span class="mark" aria-hidden="true">“</span>}
+    {locale === 'en' && (
+      <span class="mark" aria-hidden="true">
+        “
+      </span>
+    )}
     <Tag class:list={['said', `said-${size}`, { tate: locale === 'ja' && size !== 's' }]}>
-      <blockquote cite={wikiquoteUrl(q)} lang={locale}><p>{main}</p></blockquote>
+      <blockquote cite={wikiquoteUrl(q)} lang={locale}>
+        <p>{main}</p>
+      </blockquote>
     </Tag>
-    {
-      original && (
-        <p class="original">
-          <span class="original-label">{s.original(original.lang)}</span>
-          <span lang={original.lang}>{original.text}</span>
-        </p>
-      )
-    }
+    {original && (
+      <p class="original">
+        <span class="original-label">{s.original(original.lang)}</span>
+        <span lang={original.lang}>{original.text}</span>
+      </p>
+    )}
     <p class="who">
-      <a class="name" href={href(locale, `people/${p.slug}/`)}>{p.name[locale]}</a>
+      <a class="name" href={href(locale, `people/${p.slug}/`)}>
+        {p.name[locale]}
+      </a>
       <span class="meta">
-        <a href={`${href(locale)}?field=${p.field}#quotes`}>{fields[p.field][locale]}</a>{s.sep}{p.life}
+        <a href={`${href(locale)}?field=${p.field}#quotes`}>{fields[p.field][locale]}</a>
+        {s.sep}
+        {p.life}
       </span>
     </p>
-    <p class="source"><cite>{q.source[locale]}</cite></p>
+    <p class="source">
+      <cite>{q.source[locale]}</cite>
+    </p>
     {q.note && <p class="note">{q.note[locale]}</p>}
     <a class="checked" href={wikiquoteUrl(q)} rel="external">
-      <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"
-        ><path d="M2.5 8.5 6 12l7.5-8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg
-      >
+      <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+        <path d="M2.5 8.5 6 12l7.5-8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
       {s.checked}
     </a>
   </div>

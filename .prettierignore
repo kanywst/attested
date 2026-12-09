@@ -1,0 +1,12 @@
+dist/
+.astro/
+.cache/
+public/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
+data/portraits.json
+data/links.json
+*.md
+data/quotes.yaml

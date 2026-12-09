@@ -7,7 +7,9 @@ import sharp from 'sharp';
 import { ROOT } from './lib/data.mjs';
 
 const dir = join(ROOT, 'public', 'portraits');
-const files = readdirSync(dir).filter((f) => f.endsWith('.webp')).sort();
+const files = readdirSync(dir)
+  .filter((f) => f.endsWith('.webp'))
+  .sort();
 const cols = 10;
 const size = 120;
 const rows = Math.ceil(630 / size) + 1;

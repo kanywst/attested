@@ -19,7 +19,9 @@ const ordered = fieldOrder.flatMap(byField);
   <section class="reader" aria-label={locale === 'en' ? 'Quote of the day' : '今日の言葉'}>
     <p class="today" data-today></p>
     <div class="stage" data-stage>
-      {ordered.map((q, i) => <Reading q={q} locale={locale} hidden={i !== 0} />)}
+      {ordered.map((q, i) => (
+        <Reading q={q} locale={locale} hidden={i !== 0} />
+      ))}
     </div>
     <script is:inline>
       // Pick today's quote before paint so the first one never flashes.
@@ -41,32 +43,48 @@ const ordered = fieldOrder.flatMap(byField);
   <section class="index" id="quotes" aria-label={locale === 'en' ? 'All quotes' : 'すべての言葉'}>
     <header class="index-head">
       <ul class="fields" aria-label={locale === 'en' ? 'Fields' : '分野'}>
-        <li><button type="button" data-field="" aria-pressed="true">{s.all}<sup>{quotes.length}</sup></button></li>
-        {
-          fieldOrder.map((f) => (
-            <li>
-              <button type="button" data-field={f} aria-pressed="false">
-                {fields[f][locale]}
-                <sup>{byField(f).length}</sup>
-              </button>
-            </li>
-          ))
-        }
         <li>
-          <button type="button" data-field="__fav" aria-pressed="false">{s.favorites}<sup data-fav-count>0</sup></button>
+          <button type="button" data-field="" aria-pressed="true">
+            {s.all}
+            <sup>{quotes.length}</sup>
+          </button>
+        </li>
+        {fieldOrder.map((f) => (
+          <li>
+            <button type="button" data-field={f} aria-pressed="false">
+              {fields[f][locale]}
+              <sup>{byField(f).length}</sup>
+            </button>
+          </li>
+        ))}
+        <li>
+          <button type="button" data-field="__fav" aria-pressed="false">
+            {s.favorites}
+            <sup data-fav-count>0</sup>
+          </button>
         </li>
       </ul>
       <div class="find">
-        <label class="vh" for="search">{s.searchLabel}</label>
+        <label class="vh" for="search">
+          {s.searchLabel}
+        </label>
         <input id="search" type="search" placeholder={s.searchLabel} autocomplete="off" spellcheck="false" data-search />
-        <p class="count" aria-live="polite" data-count data-template={s.count(999)}>{s.count(quotes.length)}</p>
+        <p class="count" aria-live="polite" data-count data-template={s.count(999)}>
+          {s.count(quotes.length)}
+        </p>
       </div>
     </header>
     <ol class="rows" data-rows>
-      {ordered.map((q) => <Row q={q} locale={locale} />)}
+      {ordered.map((q) => (
+        <Row q={q} locale={locale} />
+      ))}
     </ol>
-    <p class="empty" data-empty hidden>{s.empty}</p>
-    <p class="empty" data-empty-fav hidden>{s.emptyFavs}</p>
+    <p class="empty" data-empty hidden>
+      {s.empty}
+    </p>
+    <p class="empty" data-empty-fav hidden>
+      {s.emptyFavs}
+    </p>
   </section>
   <Keys locale={locale} />
   <script>

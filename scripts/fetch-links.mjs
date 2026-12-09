@@ -12,7 +12,16 @@ const list = [...people.values()];
 for (let i = 0; i < list.length; i += 40) {
   const batch = list.slice(i, i + 40);
   const u = new URL('https://en.wikipedia.org/w/api.php');
-  const params = { action: 'query', prop: 'langlinks', lllang: 'ja', lllimit: 'max', redirects: 1, format: 'json', formatversion: 2, titles: batch.map((p) => p.wikipedia.replace(/_/g, ' ')).join('|') };
+  const params = {
+    action: 'query',
+    prop: 'langlinks',
+    lllang: 'ja',
+    lllimit: 'max',
+    redirects: 1,
+    format: 'json',
+    formatversion: 2,
+    titles: batch.map((p) => p.wikipedia.replace(/_/g, ' ')).join('|'),
+  };
   Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
   const res = await (await fetch(u, { headers: { 'User-Agent': UA } })).json();
   const resolve = new Map();

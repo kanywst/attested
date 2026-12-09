@@ -15,75 +15,66 @@ const credits = [...people.values()].map((p) => ({ p, c: portraitCredits[p.slug]
 <Base locale={locale} path="about/" title={s.nav.about} current="about">
   <article class="prose">
     <h1>{s.nav.about}</h1>
-    {
-      en ? (
-        <>
-          <p>
-            Attested collects {quotes.length} sayings from {people.size} people: scientists, philosophers, writers, painters, musicians, film
-            makers, founders, engineers, athletes, leaders, designers and strategists, each traced to where it was said. In scholarship, a word or saying is attested when it is found in a real source; that is the bar here.
-          </p>
-          <h2>How a quote gets in</h2>
-          <p>
-            Quote sites are full of lines their speakers never said. So every quote here has to appear on the speaker’s English Wikiquote
-            page, with its source, and not under a Disputed or Misattributed heading. A script checks all of them against the live pages
-            before each change. When the original is Japanese, it is also checked against Japanese Wikiquote.
-          </p>
-          <p>
-            The wording follows the source. When a quote was first said in another language, the original sits under the translation.
-            Japanese translations of non-Japanese quotes are our own unless a source says otherwise.
-          </p>
-        </>
-      ) : (
-        <>
-          <p>
-            Attested は、科学者、哲学者、作家、画家、音楽家、映画監督、経営者、エンジニア、アスリート、指導者、デザイナー、兵法家など{people.size}
-            人の言葉 {quotes.length} 件を集めたサイトです。Attested は学術用語で「実際の文献に現れることが確かめられた」という意味で、それがこのサイトの基準です。
-          </p>
-          <h2>載せる基準</h2>
-          <p>
-            名言サイトには、本人が言っていない言葉があふれています。そこでここでは、英語版 Wikiquote
-            の本人のページに出典つきで載っていて、「Disputed（疑わしい）」「Misattributed（誤帰属）」の見出しの下にないものだけを載せています。変更のたびにスクリプトで全件を照合し、原文が日本語のものは日本語版
-            Wikiquote でも確かめています。
-          </p>
-          <p>
-            文言は出典に合わせています。もとが日本語以外の言葉は、訳文の下に原文を添えました。日本語訳は、出典に既訳の明記がないかぎり当サイトの訳です。
-          </p>
-        </>
-      )
-    }
+    {en ? (
+      <>
+        <p>
+          Attested collects {quotes.length} sayings from {people.size} people: scientists, philosophers, writers, painters, musicians, film makers, founders,
+          engineers, athletes, leaders, designers and strategists, each traced to where it was said. In scholarship, a word or saying is attested when it is
+          found in a real source; that is the bar here.
+        </p>
+        <h2>How a quote gets in</h2>
+        <p>
+          Quote sites are full of lines their speakers never said. So every quote here has to appear on the speaker’s English Wikiquote page, with its source,
+          and not under a Disputed or Misattributed heading. A script checks all of them against the live pages before each change. When the original is
+          Japanese, it is also checked against Japanese Wikiquote.
+        </p>
+        <p>
+          The wording follows the source. When a quote was first said in another language, the original sits under the translation. Japanese translations of
+          non-Japanese quotes are our own unless a source says otherwise.
+        </p>
+      </>
+    ) : (
+      <>
+        <p>
+          Attested は、科学者、哲学者、作家、画家、音楽家、映画監督、経営者、エンジニア、アスリート、指導者、デザイナー、兵法家など{people.size}
+          人の言葉 {quotes.length} 件を集めたサイトです。Attested は学術用語で「実際の文献に現れることが確かめられた」という意味で、それがこのサイトの基準です。
+        </p>
+        <h2>載せる基準</h2>
+        <p>
+          名言サイトには、本人が言っていない言葉があふれています。そこでここでは、英語版 Wikiquote
+          の本人のページに出典つきで載っていて、「Disputed（疑わしい）」「Misattributed（誤帰属）」の見出しの下にないものだけを載せています。変更のたびにスクリプトで全件を照合し、原文が日本語のものは日本語版
+          Wikiquote でも確かめています。
+        </p>
+        <p>文言は出典に合わせています。もとが日本語以外の言葉は、訳文の下に原文を添えました。日本語訳は、出典に既訳の明記がないかぎり当サイトの訳です。</p>
+      </>
+    )}
 
     <h2>{en ? 'Notes on provenance' : '来歴についての注記'}</h2>
     <ul>
-      {
-        noted.map((q) => (
-          <li>
-            <a href={href(locale, `q/${q.id}/`)}>{people.get(q.person)!.name[locale]}</a>: {q.note![locale]}
-          </li>
-        ))
-      }
+      {noted.map((q) => (
+        <li>
+          <a href={href(locale, `q/${q.id}/`)}>{people.get(q.person)!.name[locale]}</a>: {q.note![locale]}
+        </li>
+      ))}
     </ul>
 
     <h2>{en ? 'Keyboard' : 'キーボード'}</h2>
     <dl class="keylist">
-      {
-        s.keyList.map(([k, v]) => (
-          <div>
-            <dt>
-              <kbd>{k}</kbd>
-            </dt>
-            <dd>{v}</dd>
-          </div>
-        ))
-      }
+      {s.keyList.map(([k, v]) => (
+        <div>
+          <dt>
+            <kbd>{k}</kbd>
+          </dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
     </dl>
 
     <h2>{en ? 'Portraits' : '肖像'}</h2>
     <p>
-      {
-        en
-          ? 'Every portrait comes from Wikimedia Commons under a free licence or in the public domain, cropped to a square.'
-          : '肖像はすべて Wikimedia Commons から、パブリックドメインか自由なライセンスのものを正方形に切り抜いて使っています。'
-      }
+      {en
+        ? 'Every portrait comes from Wikimedia Commons under a free licence or in the public domain, cropped to a square.'
+        : '肖像はすべて Wikimedia Commons から、パブリックドメインか自由なライセンスのものを正方形に切り抜いて使っています。'}
     </p>
     <table class="credits">
       <thead>
@@ -94,31 +85,35 @@ const credits = [...people.values()].map((p) => ({ p, c: portraitCredits[p.slug]
         </tr>
       </thead>
       <tbody>
-        {
-          credits.map(({ p, c }) => (
-            <tr>
-              <td>
-                <a href={href(locale, `people/${p.slug}/`)}>{p.name[locale]}</a>
-              </td>
-              <td>
-                <a href={c.page} rel="external">
-                  {c.author}
+        {credits.map(({ p, c }) => (
+          <tr>
+            <td>
+              <a href={href(locale, `people/${p.slug}/`)}>{p.name[locale]}</a>
+            </td>
+            <td>
+              <a href={c.page} rel="external">
+                {c.author}
+              </a>
+            </td>
+            <td>
+              {c.licenseUrl ? (
+                <a href={c.licenseUrl} rel="external">
+                  {c.license}
                 </a>
-              </td>
-              <td>{c.licenseUrl ? <a href={c.licenseUrl} rel="external">{c.license}</a> : c.license}</td>
-            </tr>
-          ))
-        }
+              ) : (
+                c.license
+              )}
+            </td>
+          </tr>
+        ))}
       </tbody>
     </table>
 
     <h2>{en ? 'Type and code' : '書体とコード'}</h2>
     <p>
-      {
-        en
-          ? 'Set in Bodoni Moda, Schibsted Grotesk, Shippori Mincho B1 and Zen Kaku Gothic New, all under the SIL Open Font License. The site code is MIT licensed and on GitHub.'
-          : '書体は Bodoni Moda、Schibsted Grotesk、しっぽり明朝 B1、Zen 角ゴシック New（いずれも SIL Open Font License）。サイトのコードは MIT ライセンスで GitHub にあります。'
-      }
+      {en
+        ? 'Set in Bodoni Moda, Schibsted Grotesk, Shippori Mincho B1 and Zen Kaku Gothic New, all under the SIL Open Font License. The site code is MIT licensed and on GitHub.'
+        : '書体は Bodoni Moda、Schibsted Grotesk、しっぽり明朝 B1、Zen 角ゴシック New（いずれも SIL Open Font License）。サイトのコードは MIT ライセンスで GitHub にあります。'}
     </p>
   </article>
 </Base>

@@ -17,7 +17,7 @@ for (const page of pages) {
     if (!url.startsWith(BASE)) continue;
     const rel = url.slice(BASE.length);
     const target = join(DIST, rel);
-    const ok = rel === '' || existsSync(target) && (statSync(target).isFile() || existsSync(join(target, 'index.html')));
+    const ok = rel === '' || (existsSync(target) && (statSync(target).isFile() || existsSync(join(target, 'index.html'))));
     if (!ok && !(rel === '' && existsSync(join(DIST, 'index.html')))) bad.add(`${url} (in ${page.slice(DIST.length)})`);
   }
 }

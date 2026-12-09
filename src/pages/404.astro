@@ -6,7 +6,11 @@ import { href, t } from '../lib/site';
 <Base locale="en" path="" title="Not found">
   <article class="prose">
     <h1>{t.en.notFound}</h1>
-    <p><a href={href('en')}>{t.en.home}</a></p>
-    <p lang="ja">{t.ja.notFound} <a href={href('ja')}>{t.ja.home}</a></p>
+    <p>
+      <a href={href('en')}>{t.en.home}</a>
+    </p>
+    <p lang="ja">
+      {t.ja.notFound} <a href={href('ja')}>{t.ja.home}</a>
+    </p>
   </article>
 </Base>

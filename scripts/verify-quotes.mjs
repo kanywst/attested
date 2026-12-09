@@ -50,7 +50,7 @@ export function normalize(s) {
 }
 
 /** Japanese text with spacing and punctuation removed, for substring checks. */
-const normalizeJa = (s) => s.normalize('NFKC').replace(/[\s、。,.「」『』・:：*'\[\]]/g, '');
+const normalizeJa = (s) => s.normalize('NFKC').replace(/[\s、。,.「」『』・:：*'[\]]/g, '');
 
 const BAD = /disputed|misattribut|attributed to others|about|sayings of others|apocryphal/i;
 
