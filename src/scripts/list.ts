@@ -3,8 +3,8 @@ import { show } from './reader';
 import { favorites, toggleFavorite, typing } from './store';
 
 const rows = [...document.querySelectorAll<HTMLElement>('[data-rows] > .row')];
-const search = document.querySelector<HTMLInputElement>('[data-search]')!;
-const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-field]')];
+const search = document.querySelector<HTMLInputElement>('#search')!;
+const buttons = [...document.querySelectorAll<HTMLButtonElement>('button[data-field]')];
 const count = document.querySelector<HTMLElement>('[data-count]')!;
 const empty = document.querySelector<HTMLElement>('[data-empty]')!;
 const emptyFav = document.querySelector<HTMLElement>('[data-empty-fav]')!;
