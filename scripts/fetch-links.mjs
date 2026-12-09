@@ -5,7 +5,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { load, ROOT } from './lib/data.mjs';
 
-const UA = 'kotodama-links/0.1 (https://github.com/kanywst)';
+const UA = 'sourced-links/0.1 (https://github.com/0-draft/sourced)';
 const { people } = load();
 const out = {};
 const list = [...people.values()];

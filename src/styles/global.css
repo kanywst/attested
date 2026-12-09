@@ -1,5 +1,5 @@
 /*
- * Kotodama. Cool paper, ink, one vermilion seal for "checked against the
+ * Sourced. Cool paper, ink, one vermilion seal for "checked against the
  * source". Portraits are toned to the same steel blue so photographs, prints
  * and drawings from four centuries read as one set.
  */
@@ -149,10 +149,6 @@ kbd {
   font: italic 500 1.6rem/1 var(--serif);
   font-variation-settings: 'opsz' 72;
   letter-spacing: -0.01em;
-}
-.wordmark-ja {
-  font: 500 0.85rem/1 var(--mincho);
-  color: var(--seal);
 }
 .masthead nav {
   display: flex;
@@ -366,7 +362,7 @@ kbd {
   margin-top: 0.75rem;
 }
 
-/* The seal: the one mark of colour, a hanko for "checked". */
+/* The seal: the one mark of colour, for "checked against the source". */
 .seal {
   display: inline-flex;
   align-items: center;
@@ -384,9 +380,6 @@ kbd {
   border: 1.5px solid var(--seal);
   border-radius: 2px;
   color: var(--seal);
-  font: 600 0.62rem/1 var(--mincho);
-  writing-mode: vertical-rl;
-  letter-spacing: 0.05em;
   transform: rotate(-4deg);
 }
 .seal:hover .stamp {

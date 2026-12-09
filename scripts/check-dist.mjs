@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { ROOT } from './lib/data.mjs';
 
 const DIST = join(ROOT, 'dist');
-const BASE = '/kotodama/';
+const BASE = '/sourced/';
 const pages = [];
 const walk = (d) => readdirSync(d).forEach((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : f.endsWith('.html') && pages.push(join(d, f))));
 walk(DIST);

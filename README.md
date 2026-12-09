@@ -1,8 +1,8 @@
-# Kotodama
+# Sourced
 
 Sayings from scientists, philosophers, writers, artists, musicians, film makers, founders, engineers, athletes, leaders, designers and strategists, each shown with a portrait and traced to where it was said. English by default, Japanese at `/ja/`.
 
-Site: <https://kanywst.github.io/kotodama/> ([日本語](https://kanywst.github.io/kotodama/ja/))
+Site: <https://0-draft.github.io/sourced/> ([日本語](https://0-draft.github.io/sourced/ja/))
 
 ## What makes it different
 

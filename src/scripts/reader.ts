@@ -116,7 +116,7 @@ if (bar) {
     else if (act === 'share') share();
     else if (act === 'image') image();
   });
-  document.addEventListener('kotodama:favs', syncFav);
+  document.addEventListener('sourced:favs', syncFav);
   syncFav();
 
   const today = document.querySelector('[data-today]');
