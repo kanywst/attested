@@ -1,0 +1,103 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans-jp/400.css';
+import '@fontsource/ibm-plex-sans-jp/500.css';
+import '@fontsource/shippori-mincho/500.css';
+import '../styles/global.css';
+import { asset, counterpart, href, t, type Locale } from '../lib/site';
+
+interface Props {
+  locale: Locale;
+  /** Path of this page without locale prefix, e.g. "q/less-is-more/". */
+  path: string;
+  title?: string;
+  description?: string;
+  image?: string;
+  current?: 'quotes' | 'people' | 'about';
+}
+const { locale, path, title, description, image, current } = Astro.props;
+const s = t[locale];
+const fullTitle = title ? `${title} | ${s.site}` : `${s.site}: ${locale === 'en' ? 'quotes worth keeping' : '残しておきたい言葉'}`;
+const desc = description ?? s.tagline;
+const canonical = new URL(href(locale, path), Astro.site).href;
+const alt = new URL(counterpart(locale, path), Astro.site).href;
+const og = new URL(image ?? asset('og.png'), Astro.site).href;
+---
+
+<!doctype html>
+<html lang={locale} data-locale={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={locale} href={canonical} />
+    <link rel="alternate" hreflang={locale === 'en' ? 'ja' : 'en'} href={alt} />
+    <link rel="alternate" hreflang="x-default" href={locale === 'en' ? canonical : alt} />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'ja_JP'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      // Before first paint, so a stored theme never flashes the other one.
+      try {
+        const theme = localStorage.getItem('kotodama:theme');
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{locale === 'en' ? 'Skip to content' : '本文へ移動'}</a>
+    <header class="masthead">
+      <a class="wordmark" href={href(locale)} aria-label={s.site}>
+        <span class="wordmark-en">Kotodama</span>
+        <span class="wordmark-ja" lang="ja">言霊</span>
+      </a>
+      <nav aria-label={locale === 'en' ? 'Main' : 'メイン'}>
+        <a href={href(locale)} aria-current={current === 'quotes' ? 'page' : undefined}>{s.nav.quotes}</a>
+        <a href={href(locale, 'people/')} aria-current={current === 'people' ? 'page' : undefined}>{s.nav.people}</a>
+        <a href={href(locale, 'about/')} aria-current={current === 'about' ? 'page' : undefined}>{s.nav.about}</a>
+      </nav>
+      <div class="tools">
+        <a
+          class="lang"
+          href={counterpart(locale, path)}
+          hreflang={locale === 'en' ? 'ja' : 'en'}
+          lang={locale === 'en' ? 'ja' : 'en'}
+          data-lang={locale === 'en' ? 'ja' : 'en'}
+          title={s.switchLabel}>{s.switchTo}</a
+        >
+        <button class="theme" type="button" aria-label={s.theme} title={s.theme} data-theme-toggle>
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"
+            ><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path
+              d="M10 2.75a7.25 7.25 0 0 1 0 14.5z"
+              fill="currentColor"></path></svg
+          >
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="colophon">
+      <p>{s.tagline}</p>
+      <p>
+        <a href={href(locale, 'about/')}>{s.nav.about}</a>
+        <span aria-hidden="true">/</span>
+        <a href="https://github.com/kanywst/kotodama">GitHub</a>
+      </p>
+    </footer>
+    <script>
+      import '../scripts/chrome';
+    </script>
+  </body>
+</html>

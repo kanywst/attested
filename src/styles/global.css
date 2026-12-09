@@ -1,0 +1,853 @@
+/*
+ * Kotodama. Cool paper, ink, one vermilion seal for "checked against the
+ * source". Portraits are toned to the same steel blue so photographs, prints
+ * and drawings from four centuries read as one set.
+ */
+:root {
+  --paper: #e9ece6;
+  --paper-deep: #dfe3dc;
+  --ink: #17202b;
+  --slate: #56606c;
+  --rule: #c5cbc3;
+  --seal: #b5352b;
+  --tone: #5c7a89;
+
+  --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --mincho: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --sans: 'IBM Plex Sans', 'IBM Plex Sans JP', system-ui, sans-serif;
+  --said: var(--serif);
+
+  --measure: 42rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  color-scheme: light;
+}
+:root[lang='ja'] {
+  --sans: 'IBM Plex Sans JP', 'IBM Plex Sans', 'Hiragino Sans', system-ui, sans-serif;
+  --said: var(--mincho);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #13171c;
+    --paper-deep: #1a1f25;
+    --ink: #e4e7e1;
+    --slate: #9aa3ac;
+    --rule: #2b323a;
+    --seal: #e0594c;
+    --tone: #6f8c9b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --paper: #13171c;
+  --paper-deep: #1a1f25;
+  --ink: #e4e7e1;
+  --slate: #9aa3ac;
+  --rule: #2b323a;
+  --seal: #e0594c;
+  --tone: #6f8c9b;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--sans);
+  font-kerning: normal;
+}
+:lang(ja) {
+  line-break: strict;
+  text-spacing-trim: trim-start;
+  text-autospace: normal;
+}
+:root[lang='ja'] body {
+  line-height: 1.8;
+}
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  color: var(--seal);
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 3px;
+}
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.skip:focus {
+  top: 1rem;
+}
+kbd {
+  font: 500 0.8rem/1 var(--sans);
+  padding: 0.25em 0.45em;
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}
+
+/* ---------- Masthead and colophon ---------- */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 2rem;
+  padding: 1.25rem var(--gutter);
+  border-bottom: 1px solid var(--rule);
+}
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  text-decoration: none;
+  margin-right: auto;
+}
+.wordmark-en {
+  font: italic 500 1.6rem/1 var(--serif);
+  font-variation-settings: 'opsz' 72;
+  letter-spacing: -0.01em;
+}
+.wordmark-ja {
+  font: 500 0.85rem/1 var(--mincho);
+  color: var(--seal);
+}
+.masthead nav {
+  display: flex;
+  gap: 1.5rem;
+}
+.masthead nav a,
+.lang {
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.masthead nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--seal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.lang {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+.theme {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 6rem;
+  padding: 2rem var(--gutter) 3rem;
+  border-top: 1px solid var(--rule);
+  color: var(--slate);
+  font-size: 0.875rem;
+}
+.colophon p {
+  margin: 0;
+  max-width: 38rem;
+}
+.colophon span {
+  margin: 0 0.5rem;
+}
+
+/* ---------- Portrait plates ---------- */
+
+.plate,
+.cast-plate {
+  display: block;
+  background: var(--tone);
+  overflow: hidden;
+}
+.plate img,
+.cast-plate img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  /* Keep the photo's light and dark, take the hue from the plate. */
+  mix-blend-mode: luminosity;
+  filter: contrast(1.08);
+}
+
+/* ---------- The reader ---------- */
+
+.reader {
+  padding: clamp(2rem, 6vw, 5rem) var(--gutter) 2.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.today {
+  margin: 0 0 1.5rem;
+  color: var(--slate);
+  font-size: 0.9rem;
+  min-height: 1.6em;
+}
+.reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  max-width: 76rem;
+}
+.reading:not([hidden]) .words {
+  animation: arrive 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.reading .plate {
+  width: min(11rem, 40vw);
+}
+.said {
+  margin: 0;
+  font: inherit;
+}
+.said blockquote {
+  margin: 0;
+  font-family: var(--said);
+  font-weight: 400;
+  font-variation-settings: 'opsz' 60;
+  letter-spacing: -0.012em;
+  line-height: 1.14;
+}
+:root[lang='ja'] .said blockquote {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.55;
+  font-feature-settings: 'palt';
+}
+.said p {
+  margin: 0;
+  max-width: 22em;
+}
+/* Hang the opening mark in the margin so the text edge stays straight. */
+:root[lang='en'] .said p {
+  text-indent: -0.42em;
+}
+:root[lang='en'] .said p::before {
+  content: '“';
+}
+:root[lang='en'] .said p::after {
+  content: '”';
+}
+:root[lang='ja'] .said p::before {
+  content: '「';
+  margin-left: -0.5em;
+}
+:root[lang='ja'] .said p::after {
+  content: '」';
+}
+.said-l blockquote {
+  font-size: clamp(2.1rem, 5vw, 4rem);
+}
+.said-m blockquote {
+  font-size: clamp(1.7rem, 3.4vw, 2.75rem);
+}
+.said-s blockquote {
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  line-height: 1.3;
+}
+:root[lang='ja'] .said-l blockquote {
+  font-size: clamp(1.7rem, 4vw, 3.1rem);
+}
+:root[lang='ja'] .said-m blockquote {
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+}
+:root[lang='ja'] .said-s blockquote {
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+  line-height: 1.75;
+}
+.original {
+  margin: 1.25rem 0 0;
+  max-width: var(--measure);
+  color: var(--slate);
+  font: italic 400 1.05rem/1.55 var(--serif);
+}
+.original [lang='ja'],
+.original [lang='zh'] {
+  font-family: var(--mincho);
+  font-style: normal;
+}
+.original-label {
+  display: block;
+  font: 400 0.8rem/1.4 var(--sans);
+  font-style: normal;
+  margin-bottom: 0.2rem;
+}
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin: 2rem 0 0;
+}
+.who .name {
+  font: 500 1.2rem/1.3 var(--sans);
+  text-decoration: none;
+}
+.who .meta {
+  color: var(--slate);
+  font-size: 0.95rem;
+}
+.who .meta a {
+  text-decoration: none;
+}
+.source,
+.note {
+  margin: 0.35rem 0 0;
+  max-width: var(--measure);
+  color: var(--slate);
+  font-size: 0.95rem;
+}
+.source cite {
+  font-style: normal;
+}
+.note {
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--rule);
+  margin-top: 0.75rem;
+}
+
+/* The seal: the one mark of colour, a hanko for "checked". */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  color: var(--slate);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.stamp {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1.5px solid var(--seal);
+  border-radius: 2px;
+  color: var(--seal);
+  font: 600 0.62rem/1 var(--mincho);
+  writing-mode: vertical-rl;
+  letter-spacing: 0.05em;
+  transform: rotate(-4deg);
+}
+.seal:hover .stamp {
+  background: var(--seal);
+  color: var(--paper);
+}
+
+@media (min-width: 56rem) {
+  .reading {
+    grid-template-columns: minmax(12rem, 0.3fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .reading .plate {
+    width: 100%;
+    position: sticky;
+    top: 1.5rem;
+  }
+  /* Japanese, short enough: set vertically, read right to left. */
+  .said.tate blockquote {
+    writing-mode: vertical-rl;
+    block-size: auto;
+    height: clamp(20rem, 58vh, 32rem);
+    max-width: 100%;
+    overflow-x: auto;
+    line-height: 1.7;
+  }
+  .said.tate p {
+    max-width: none;
+  }
+  :root[lang='ja'] .said.tate p::before {
+    margin-left: 0;
+    margin-top: -0.5em;
+  }
+}
+
+/* ---------- Actions ---------- */
+
+.actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  max-width: 76rem;
+  margin-top: 2.5rem;
+}
+.actions > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.85rem;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.actions button:has(.vh) {
+  padding-inline: 0.65rem;
+}
+.actions button:hover {
+  border-color: var(--ink);
+}
+.actions svg,
+.fav svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[aria-pressed='true'] > svg {
+  fill: var(--seal);
+  stroke: var(--seal);
+}
+.toast {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.75rem);
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.85rem;
+  opacity: 0;
+  transition: opacity 160ms;
+  pointer-events: none;
+}
+.toast.on {
+  opacity: 1;
+}
+
+/* ---------- Index: filters and list ---------- */
+
+.index {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 3rem var(--gutter) 0;
+  scroll-margin-top: 1rem;
+}
+.filters input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  color: var(--ink);
+  font: inherit;
+}
+.filters input::placeholder {
+  color: var(--slate);
+}
+.fields {
+  display: flex;
+  gap: 0.25rem;
+  margin: 1rem calc(-1 * var(--gutter)) 0;
+  padding: 0 var(--gutter) 0.5rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.fields button {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  white-space: nowrap;
+  padding: 0.4rem 0.7rem;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--slate);
+}
+.fields button span {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.fields button:hover {
+  color: var(--ink);
+}
+.fields button[aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.count {
+  margin: 0 0 0.5rem;
+  color: var(--slate);
+  font-size: 0.9rem;
+}
+.empty {
+  padding: 2rem 0;
+  color: var(--slate);
+}
+@media (min-width: 56rem) {
+  .index {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    max-width: calc(76rem + 2 * var(--gutter));
+  }
+  .filters {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+  }
+  .fields {
+    display: block;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .fields button {
+    width: 100%;
+    justify-content: space-between;
+    border: 0;
+    border-left: 2px solid transparent;
+    padding: 0.3rem 0.75rem;
+  }
+  .fields button[aria-pressed='true'] {
+    border-left-color: var(--seal);
+  }
+  .fields-fav {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 50rem;
+}
+.row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  gap: 1.1rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+.face {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+}
+.row blockquote {
+  margin: 0;
+  font: 400 1.3rem/1.38 var(--said);
+  font-variation-settings: 'opsz' 24;
+}
+:root[lang='ja'] .row blockquote {
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.75;
+}
+.row blockquote p {
+  margin: 0;
+}
+.row blockquote a {
+  text-decoration: none;
+}
+.row blockquote a:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--seal);
+}
+.row-original {
+  margin: 0.4rem 0 0;
+  color: var(--slate);
+  font: italic 0.95rem/1.5 var(--serif);
+}
+.row-original:lang(ja),
+.row-original:lang(zh) {
+  font-family: var(--mincho);
+  font-style: normal;
+}
+.row-who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.9rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: var(--slate);
+}
+.row-who a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+.fav {
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: none;
+  border: 0;
+  color: var(--slate);
+  cursor: pointer;
+}
+.fav:hover {
+  color: var(--seal);
+}
+
+/* ---------- Single quote page ---------- */
+
+.reader-single {
+  border-bottom: 0;
+}
+.more {
+  padding: 2rem var(--gutter) 0;
+}
+.more h2,
+.cast h2 {
+  margin: 0 0 1rem;
+  font: 500 1rem/1.4 var(--sans);
+  color: var(--slate);
+}
+.back {
+  padding: 2rem var(--gutter) 0;
+}
+
+/* ---------- People ---------- */
+
+.page-head {
+  padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) 1rem;
+}
+.page-head h1,
+.person h1,
+.prose h1 {
+  margin: 0;
+  font: 400 clamp(2.4rem, 6vw, 4.2rem) / 1.05 var(--said);
+  font-variation-settings: 'opsz' 72;
+  letter-spacing: -0.015em;
+}
+.page-head p {
+  margin: 0.75rem 0 0;
+  color: var(--slate);
+}
+.cast {
+  padding: 2rem var(--gutter) 0;
+}
+.cast ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 1.75rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 76rem;
+}
+.cast a {
+  display: grid;
+  gap: 0.2rem;
+  text-decoration: none;
+}
+.cast-plate {
+  margin-bottom: 0.5rem;
+}
+.cast a:hover .cast-plate img {
+  mix-blend-mode: normal;
+}
+.cast-name {
+  font: 400 1.15rem/1.25 var(--said);
+}
+.cast-life {
+  color: var(--slate);
+  font-size: 0.85rem;
+}
+.person {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) 2rem;
+}
+.person-plate {
+  width: min(14rem, 60vw);
+}
+.person-alt,
+.person-meta,
+.person-links,
+.credit {
+  margin: 0.5rem 0 0;
+  color: var(--slate);
+}
+.person-links {
+  display: flex;
+  gap: 1.25rem;
+}
+.credit {
+  font-size: 0.85rem;
+}
+.person + .rows {
+  padding: 0 var(--gutter);
+  max-width: calc(50rem + 2 * var(--gutter));
+}
+@media (min-width: 48rem) {
+  .person {
+    grid-template-columns: 14rem 1fr;
+    align-items: end;
+  }
+}
+
+/* ---------- Prose (about, 404) ---------- */
+
+.prose {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) 0;
+}
+.prose h2 {
+  margin: 2.75rem 0 0.75rem;
+  font: 500 1.15rem/1.4 var(--sans);
+}
+.prose p,
+.prose li {
+  font-size: 1.05rem;
+}
+.prose ul {
+  padding-left: 1.2rem;
+}
+.keylist,
+.keys dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+.keylist div,
+.keys dl div {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  align-items: baseline;
+}
+.keylist dd,
+.keys dd {
+  margin: 0;
+}
+.credits {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.credits th,
+.credits td {
+  padding: 0.45rem 0.75rem 0.45rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+.credits th {
+  font-weight: 500;
+  color: var(--slate);
+}
+
+.keys {
+  max-width: 22rem;
+  padding: 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+.keys::backdrop {
+  background: rgb(23 32 43 / 0.35);
+}
+.keys h2 {
+  margin: 0 0 1rem;
+  font: 500 1.05rem/1.4 var(--sans);
+}
+.keys form {
+  margin-top: 1.25rem;
+}
+.keys form button {
+  padding: 0.4rem 0.9rem;
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Break Japanese display quotes at phrase boundaries where supported. */
+@supports (word-break: auto-phrase) {
+  :root[lang='ja'] .said blockquote,
+  :root[lang='ja'] .row blockquote {
+    word-break: auto-phrase;
+  }
+}

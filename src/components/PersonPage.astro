@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Row from './Row.astro';
+import { fields, href, portrait, portraitCredits, quotesBy, t, wikipedia, type Locale, type Person } from '../lib/site';
+
+interface Props {
+  p: Person;
+  locale: Locale;
+}
+const { p, locale } = Astro.props;
+const s = t[locale];
+const qs = quotesBy(p.slug);
+const credit = portraitCredits[p.slug];
+---
+
+<Base locale={locale} path={`people/${p.slug}/`} title={p.name[locale]} image={portrait(p.slug)} current="people">
+  <header class="person">
+    <span class="plate person-plate"><img src={portrait(p.slug)} alt={p.name[locale]} width="320" height="320" /></span>
+    <div>
+      <h1>{p.name[locale]}</h1>
+      {locale === 'ja' && <p class="person-alt" lang="en">{p.name.en}</p>}
+      <p class="person-meta">
+        <a href={`${href(locale)}?field=${p.field}#quotes`}>{fields[p.field][locale]}</a>{s.sep}{p.life}
+      </p>
+      <p class="person-links">
+        <a href={wikipedia(p, locale)} rel="external">{s.wikipedia}</a>
+        <a href={`https://en.wikiquote.org/wiki/${encodeURIComponent(p.wikiquote)}`} rel="external">{s.wikiquote}</a>
+      </p>
+      {
+        credit && (
+          <p class="credit">
+            {s.photo}: <a href={credit.page} rel="external">{credit.author}</a>, {credit.license}
+          </p>
+        )
+      }
+    </div>
+  </header>
+  <ol class="rows">
+    {qs.map((q) => <Row q={q} locale={locale} />)}
+  </ol>
+  <script>
+    import { favorites, toggleFavorite } from '../scripts/store';
+    const sync = () => {
+      const favs = favorites();
+      document.querySelectorAll<HTMLElement>('.row').forEach((r) => r.querySelector('.fav')!.setAttribute('aria-pressed', String(favs.has(r.dataset.id!))));
+    };
+    document.querySelectorAll<HTMLElement>('.row').forEach((r) => r.querySelector('.fav')!.addEventListener('click', () => toggleFavorite(r.dataset.id!)));
+    document.addEventListener('kotodama:favs', sync);
+    sync();
+  </script>
+</Base>

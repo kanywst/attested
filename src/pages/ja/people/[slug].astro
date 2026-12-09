@@ -1,0 +1,11 @@
+---
+import PersonPage from '../../../components/PersonPage.astro';
+import { people, type Person } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return [...people.values()].map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Person };
+---
+
+<PersonPage p={p} locale="ja" />

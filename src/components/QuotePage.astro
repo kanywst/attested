@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Actions from './Actions.astro';
+import Reading from './Reading.astro';
+import Row from './Row.astro';
+import { fields, href, people, portrait, quotes, t, type Locale, type Quote } from '../lib/site';
+
+interface Props {
+  q: Quote;
+  locale: Locale;
+}
+const { q, locale } = Astro.props;
+const s = t[locale];
+const p = people.get(q.person)!;
+const same = quotes.filter((o) => o.person === p.slug && o.id !== q.id);
+const near = quotes.filter((o) => o.person !== p.slug && people.get(o.person)!.field === p.field);
+const desc = `${q.text[locale]} — ${p.name[locale]}`;
+---
+
+<Base locale={locale} path={`q/${q.id}/`} title={p.name[locale]} description={desc} image={portrait(p.slug)} current="quotes">
+  <section class="reader reader-single">
+    <div class="stage" data-stage>
+      <Reading q={q} locale={locale} heading />
+    </div>
+    <Actions locale={locale} browse={false} />
+  </section>
+  {
+    same.length > 0 && (
+      <section class="more">
+        <h2>{s.morefrom(p.name[locale])}</h2>
+        <ol class="rows">
+          {same.map((o) => (
+            <Row q={o} locale={locale} />
+          ))}
+        </ol>
+      </section>
+    )
+  }
+  {
+    near.length > 0 && (
+      <section class="more">
+        <h2>{s.inField(fields[p.field][locale])}</h2>
+        <ol class="rows">
+          {near.map((o) => (
+            <Row q={o} locale={locale} />
+          ))}
+        </ol>
+      </section>
+    )
+  }
+  <p class="back"><a href={`${href(locale)}#quotes`}>{s.allQuotes}</a></p>
+  <script>
+    import '../scripts/reader';
+    import { favorites, toggleFavorite } from '../scripts/store';
+    // Hearts on the related rows below the reader.
+    const sync = () => {
+      const favs = favorites();
+      document.querySelectorAll<HTMLElement>('.row').forEach((r) => r.querySelector('.fav')!.setAttribute('aria-pressed', String(favs.has(r.dataset.id!))));
+    };
+    document.querySelectorAll<HTMLElement>('.row').forEach((r) => r.querySelector('.fav')!.addEventListener('click', () => toggleFavorite(r.dataset.id!)));
+    document.addEventListener('kotodama:favs', sync);
+    sync();
+  </script>
+</Base>

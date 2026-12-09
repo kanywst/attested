@@ -7,7 +7,12 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 /** Loads data/quotes.yaml and checks its structure; throws on any problem. */
 export function load() {
-  const doc = parse(readFileSync(join(ROOT, 'data', 'quotes.yaml'), 'utf8'));
+  return check(readFileSync(join(ROOT, 'data', 'quotes.yaml'), 'utf8'));
+}
+
+/** Parses the YAML text of data/quotes.yaml and checks its structure. */
+export function check(text) {
+  const doc = parse(text);
   const problems = [];
   const people = new Map();
   for (const p of doc.people) {

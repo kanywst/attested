@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Actions from './Actions.astro';
+import Keys from './Keys.astro';
+import Reading from './Reading.astro';
+import Row from './Row.astro';
+import { fieldOrder, fields, people, quotes, t, type Locale } from '../lib/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t[locale];
+const byField = (f: string) => quotes.filter((q) => people.get(q.person)!.field === f);
+const ordered = fieldOrder.flatMap(byField);
+---
+
+<Base locale={locale} path="" current="quotes">
+  <section class="reader" aria-label={locale === 'en' ? 'Quote of the day' : '今日の言葉'}>
+    <p class="today" data-today></p>
+    <div class="stage" data-stage>
+      {ordered.map((q, i) => <Reading q={q} locale={locale} hidden={i !== 0} />)}
+    </div>
+    <script is:inline>
+      // Pick today's quote before paint so the first one never flashes.
+      (() => {
+        const all = [...document.querySelectorAll('[data-stage] > .reading')];
+        const d = new Date();
+        const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        let h = 2166136261;
+        for (const c of key) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+        const pick = all[(h >>> 0) % all.length];
+        all.forEach((a) => (a.hidden = a !== pick));
+        const img = pick.querySelector('img');
+        if (img) img.loading = 'eager';
+      })();
+    </script>
+    <Actions locale={locale} />
+  </section>
+
+  <section class="index" id="quotes" aria-label={locale === 'en' ? 'All quotes' : 'すべての言葉'}>
+    <div class="filters">
+      <label class="vh" for="search">{s.searchLabel}</label>
+      <input id="search" type="search" placeholder={s.search} autocomplete="off" spellcheck="false" data-search />
+      <ul class="fields" aria-label={locale === 'en' ? 'Fields' : '分野'}>
+        <li><button type="button" data-field="" aria-pressed="true">{s.all}<span>{quotes.length}</span></button></li>
+        {
+          fieldOrder.map((f) => (
+            <li>
+              <button type="button" data-field={f} aria-pressed="false">
+                {fields[f][locale]}
+                <span>{byField(f).length}</span>
+              </button>
+            </li>
+          ))
+        }
+        <li class="fields-fav">
+          <button type="button" data-field="__fav" aria-pressed="false">{s.favorites}<span data-fav-count>0</span></button>
+        </li>
+      </ul>
+    </div>
+    <div class="list">
+      <p class="count" aria-live="polite" data-count data-template={s.count(999)}>{s.count(quotes.length)}</p>
+      <ol class="rows" data-rows>
+        {ordered.map((q) => <Row q={q} locale={locale} />)}
+      </ol>
+      <p class="empty" data-empty hidden>{s.empty}</p>
+      <p class="empty" data-empty-fav hidden>{s.emptyFavs}</p>
+    </div>
+  </section>
+  <Keys locale={locale} />
+  <script>
+    import '../scripts/reader';
+    import '../scripts/list';
+  </script>
+</Base>

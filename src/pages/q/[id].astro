@@ -1,0 +1,11 @@
+---
+import QuotePage from '../../components/QuotePage.astro';
+import { quotes, type Quote } from '../../lib/site';
+
+export function getStaticPaths() {
+  return quotes.map((q) => ({ params: { id: q.id }, props: { q } }));
+}
+const { q } = Astro.props as { q: Quote };
+---
+
+<QuotePage q={q} locale="en" />

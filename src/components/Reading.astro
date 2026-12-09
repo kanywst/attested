@@ -1,0 +1,59 @@
+---
+// One quote at full size: the reader on the home page and the permalink page.
+import { fields, href, people, portrait, render, t, wikiquoteUrl, type Locale, type Quote } from '../lib/site';
+
+interface Props {
+  q: Quote;
+  locale: Locale;
+  hidden?: boolean;
+  heading?: boolean;
+}
+const { q, locale, hidden = false, heading = false } = Astro.props;
+const s = t[locale];
+const p = people.get(q.person)!;
+const { main, original } = render(q, locale);
+// Type size steps down with length so a long speech still fits the plate.
+const len = [...main].length * (locale === 'ja' ? 2 : 1);
+const size = len < 70 ? 'l' : len < 150 ? 'm' : 's';
+const Tag = heading ? 'h1' : 'div';
+---
+
+<article
+  class="reading"
+  data-id={q.id}
+  data-person={p.slug}
+  data-name={p.name[locale]}
+  data-source={q.source[locale]}
+  data-permalink={href(locale, `q/${q.id}/`)}
+  data-portrait={portrait(p.slug)}
+  hidden={hidden}
+>
+  <a class="plate" href={href(locale, `people/${p.slug}/`)} tabindex="-1" aria-hidden="true">
+    <img src={portrait(p.slug)} alt="" width="320" height="320" loading={hidden ? 'lazy' : 'eager'} decoding="async" />
+  </a>
+  <div class="words">
+    <Tag class:list={['said', `said-${size}`, { tate: locale === 'ja' && size !== 's' }]}>
+      <blockquote cite={wikiquoteUrl(q)} lang={locale}><p>{main}</p></blockquote>
+    </Tag>
+    {
+      original && (
+        <p class="original">
+          <span class="original-label">{s.original(original.lang)}</span>
+          <span lang={original.lang}>{original.text}</span>
+        </p>
+      )
+    }
+    <p class="who">
+      <a class="name" href={href(locale, `people/${p.slug}/`)}>{p.name[locale]}</a>
+      <span class="meta">
+        <a href={`${href(locale)}?field=${p.field}#quotes`}>{fields[p.field][locale]}</a>{s.sep}{p.life}
+      </span>
+    </p>
+    <p class="source"><cite>{q.source[locale]}</cite></p>
+    {q.note && <p class="note">{q.note[locale]}</p>}
+    <a class="seal" href={wikiquoteUrl(q)} rel="external">
+      <span class="stamp" lang="ja" aria-hidden="true">照合</span>
+      <span>{s.checked}</span>
+    </a>
+  </div>
+</article>

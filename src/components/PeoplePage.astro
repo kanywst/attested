@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { fieldOrder, fields, href, people, portrait, quotesBy, t, type Locale } from '../lib/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = t[locale];
+const all = [...people.values()];
+---
+
+<Base locale={locale} path="people/" title={s.peopleTitle} current="people">
+  <header class="page-head">
+    <h1>{s.peopleTitle}</h1>
+    <p>{s.peopleLead(all.length)}</p>
+  </header>
+  {
+    fieldOrder.map((f) => (
+      <section class="cast" aria-labelledby={`f-${f}`}>
+        <h2 id={`f-${f}`}>{fields[f][locale]}</h2>
+        <ul>
+          {all
+            .filter((p) => p.field === f)
+            .map((p) => (
+              <li>
+                <a href={href(locale, `people/${p.slug}/`)}>
+                  <span class="cast-plate">
+                    <img src={portrait(p.slug)} alt="" width="160" height="160" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="cast-name">{p.name[locale]}</span>
+                  <span class="cast-life">
+                    {p.life}
+                    {quotesBy(p.slug).length > 1 && <>{s.sep}{s.count(quotesBy(p.slug).length)}</>}
+                  </span>
+                </a>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>
