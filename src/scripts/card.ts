@@ -6,13 +6,20 @@ const M = 96;
 function lines(ctx: CanvasRenderingContext2D, text: string, width: number, ja: boolean): string[] {
   const out: string[] = [];
   if (ja) {
-    // Character by character, keeping closing punctuation off a line start.
+    // Character by character. Closing punctuation never starts a line:
+    // the character before it moves down with it, so nothing overruns.
     let line = '';
     for (const ch of text) {
-      if (ctx.measureText(line + ch).width > width && line && !/[、。，．」』）！？ー]/.test(ch)) {
+      if (ctx.measureText(line + ch).width <= width || !line) line += ch;
+      else if (/[、。，．」』）！？ー]/.test(ch)) {
+        const chars = [...line];
+        const last = chars.pop()!;
+        out.push(chars.join(''));
+        line = last + ch;
+      } else {
         out.push(line);
         line = ch;
-      } else line += ch;
+      }
     }
     if (line) out.push(line);
     return out;
@@ -30,69 +37,100 @@ function lines(ctx: CanvasRenderingContext2D, text: string, width: number, ja: b
 }
 
 export async function saveCard(o: { text: string; name: string; source: string; portrait: string; url: string; id: string; ja: boolean }) {
-  const serif = o.ja ? '"Shippori Mincho", serif' : '"Newsreader Variable", Georgia, serif';
-  const sans = o.ja ? '"IBM Plex Sans JP", sans-serif' : '"IBM Plex Sans", sans-serif';
-  await Promise.all([document.fonts.load(`500 48px ${serif}`, o.text), document.fonts.load(`500 32px ${sans}`, o.name + o.source)]);
+  const serif = o.ja ? '"Shippori Mincho B1", serif' : '"Bodoni Moda Variable", Didot, serif';
+  const sans = o.ja ? '"Zen Kaku Gothic New", sans-serif' : '"Schibsted Grotesk Variable", sans-serif';
+  await Promise.all([document.fonts.load(`500 48px ${serif}`, o.text), document.fonts.load(`500 32px ${sans}`, o.name + o.source), document.fonts.load('500 44px "Bodoni Moda Variable"', 'Attested.“')]);
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d')!;
-  ctx.fillStyle = '#e9ece6';
+  const paper = '#e8ebe6';
+  const ink = '#141b24';
+  const slate = '#5b6470';
+  const mark = '#c2361f';
+  ctx.fillStyle = paper;
   ctx.fillRect(0, 0, W, H);
 
-  // Portrait, toned like the site's plates.
+  // Portrait in the site's two inks: grey level mapped from ink to paper.
   const img = new Image();
   img.src = o.portrait;
   await img.decode().catch(() => {});
-  const P = 220;
-  ctx.save();
-  ctx.fillStyle = '#5c7a89';
-  ctx.fillRect(M, M, P, P);
-  ctx.globalCompositeOperation = 'luminosity';
-  if (img.complete && img.naturalWidth) ctx.drawImage(img, M, M, P, P);
-  ctx.restore();
+  const P = 248;
+  if (img.complete && img.naturalWidth) {
+    ctx.drawImage(img, M, M, P, P);
+    const d = ctx.getImageData(M, M, P, P);
+    const lo = [20, 27, 36];
+    const hi = [219, 224, 219];
+    for (let i = 0; i < d.data.length; i += 4) {
+      const g = (0.2126 * d.data[i] + 0.7152 * d.data[i + 1] + 0.0722 * d.data[i + 2]) / 255;
+      for (let c = 0; c < 3; c++) d.data[i + c] = lo[c] + (hi[c] - lo[c]) * g;
+    }
+    ctx.putImageData(d, M, M);
+  }
+  ctx.textBaseline = 'top';
+
+  // The same vermilion opening mark as the site, on the plate's edge.
+  if (!o.ja) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = mark;
+    ctx.font = `400 300px ${serif}`;
+    ctx.fillText('“', M + P - 64, M - 24);
+    ctx.restore();
+  }
 
   // The largest type size at which the quote fits the space left.
-  const top = M + P + 80;
-  const bottom = H - M - 210;
+  const top = M + P + 84;
+  const bottom = H - M - 290;
   const width = W - 2 * M;
-  let size = 76;
+  const lh = o.ja ? 1.5 : 1.12;
+  let size = o.ja ? 96 : 150;
   let ls: string[] = [];
   for (; size >= 30; size -= 2) {
     ctx.font = `${o.ja ? 500 : 400} ${size}px ${serif}`;
-    ls = lines(ctx, o.ja ? `「${o.text}」` : `“${o.text}”`, width, o.ja);
-    if (ls.length * size * 1.32 <= bottom - top) break;
+    ls = lines(ctx, o.ja ? `「${o.text}」` : o.text, width, o.ja);
+    if (ls.length * size * lh <= bottom - top) break;
   }
-  ctx.fillStyle = '#17202b';
-  ctx.textBaseline = 'top';
-  ls.forEach((l, i) => ctx.fillText(l, M, top + i * size * 1.32));
+  // Set from the foot up, so a short quote leaves air under the portrait.
+  const y0 = bottom - ls.length * size * lh;
+  ctx.fillStyle = ink;
+  // An opening bracket hangs into the margin so the text edge stays straight.
+  ls.forEach((l, i) => ctx.fillText(l, l.startsWith('「') ? M - size * 0.5 : M, y0 + i * size * lh));
 
-  let y = top + ls.length * size * 1.32 + 48;
-  ctx.font = `500 36px ${sans}`;
+  let y = bottom + 52;
+  ctx.font = `500 38px ${sans}`;
   ctx.fillText(o.name, M, y);
-  y += 54;
-  ctx.font = `400 26px ${sans}`;
-  ctx.fillStyle = '#56606c';
+  y += 56;
+  ctx.font = `400 27px ${sans}`;
+  ctx.fillStyle = slate;
   for (const l of lines(ctx, o.source, width, o.ja).slice(0, 2)) {
     ctx.fillText(l, M, y);
-    y += 36;
+    y += 38;
   }
 
-  // Footer: the seal and where the quote lives.
-  ctx.fillStyle = '#b5352b';
-  ctx.fillRect(M, H - M - 48, 48, 48);
-  ctx.strokeStyle = '#e9ece6';
+  // Footer: the check, where the quote lives, and the wordmark.
+  ctx.fillStyle = ink;
+  ctx.fillRect(M, H - M - 2, W - 2 * M, 2);
+  ctx.strokeStyle = mark;
   ctx.lineWidth = 4;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.beginPath();
-  ctx.moveTo(M + 12, H - M - 23);
-  ctx.lineTo(M + 21, H - M - 14);
-  ctx.lineTo(M + 37, H - M - 34);
+  ctx.moveTo(M + 2, H - M - 46);
+  ctx.lineTo(M + 13, H - M - 35);
+  ctx.lineTo(M + 32, H - M - 58);
   ctx.stroke();
-  ctx.fillStyle = '#56606c';
+  ctx.fillStyle = slate;
   ctx.font = `400 24px ${sans}`;
-  ctx.fillText(o.url.replace(/^https?:\/\//, ''), M + 68, H - M - 36);
+  ctx.fillText(o.url.replace(/^https?:\/\//, ''), M + 50, H - M - 60);
+  ctx.font = `500 44px "Bodoni Moda Variable", Didot, serif`;
+  ctx.textAlign = 'right';
+  const wm = 'Attested';
+  ctx.fillStyle = mark;
+  ctx.fillText('.', W - M, H - M - 74);
+  ctx.fillStyle = ink;
+  ctx.fillText(wm, W - M - ctx.measureText('.').width, H - M - 74);
+  ctx.textAlign = 'left';
 
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'));
   if (!blob) return;

@@ -39,34 +39,34 @@ const ordered = fieldOrder.flatMap(byField);
   </section>
 
   <section class="index" id="quotes" aria-label={locale === 'en' ? 'All quotes' : 'すべての言葉'}>
-    <div class="filters">
-      <label class="vh" for="search">{s.searchLabel}</label>
-      <input id="search" type="search" placeholder={s.search} autocomplete="off" spellcheck="false" data-search />
+    <header class="index-head">
       <ul class="fields" aria-label={locale === 'en' ? 'Fields' : '分野'}>
-        <li><button type="button" data-field="" aria-pressed="true">{s.all}<span>{quotes.length}</span></button></li>
+        <li><button type="button" data-field="" aria-pressed="true">{s.all}<sup>{quotes.length}</sup></button></li>
         {
           fieldOrder.map((f) => (
             <li>
               <button type="button" data-field={f} aria-pressed="false">
                 {fields[f][locale]}
-                <span>{byField(f).length}</span>
+                <sup>{byField(f).length}</sup>
               </button>
             </li>
           ))
         }
-        <li class="fields-fav">
-          <button type="button" data-field="__fav" aria-pressed="false">{s.favorites}<span data-fav-count>0</span></button>
+        <li>
+          <button type="button" data-field="__fav" aria-pressed="false">{s.favorites}<sup data-fav-count>0</sup></button>
         </li>
       </ul>
-    </div>
-    <div class="list">
-      <p class="count" aria-live="polite" data-count data-template={s.count(999)}>{s.count(quotes.length)}</p>
-      <ol class="rows" data-rows>
-        {ordered.map((q) => <Row q={q} locale={locale} />)}
-      </ol>
-      <p class="empty" data-empty hidden>{s.empty}</p>
-      <p class="empty" data-empty-fav hidden>{s.emptyFavs}</p>
-    </div>
+      <div class="find">
+        <label class="vh" for="search">{s.searchLabel}</label>
+        <input id="search" type="search" placeholder={s.searchLabel} autocomplete="off" spellcheck="false" data-search />
+        <p class="count" aria-live="polite" data-count data-template={s.count(999)}>{s.count(quotes.length)}</p>
+      </div>
+    </header>
+    <ol class="rows" data-rows>
+      {ordered.map((q) => <Row q={q} locale={locale} />)}
+    </ol>
+    <p class="empty" data-empty hidden>{s.empty}</p>
+    <p class="empty" data-empty-fav hidden>{s.emptyFavs}</p>
   </section>
   <Keys locale={locale} />
   <script>

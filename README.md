@@ -47,4 +47,4 @@ npm run dev
 
 ## Licence
 
-Site code: MIT. Portraits keep their own licences, listed on the About page. Quotations are short excerpts cited to their sources. Fonts (Newsreader, Shippori Mincho, IBM Plex Sans) are under the SIL Open Font License.
+Site code: MIT. Portraits keep their own licences, listed on the About page. Quotations are short excerpts cited to their sources. Fonts (Bodoni Moda, Schibsted Grotesk, Shippori Mincho B1, Zen Kaku Gothic New) are under the SIL Open Font License.

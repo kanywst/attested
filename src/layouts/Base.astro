@@ -1,11 +1,11 @@
 ---
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans-jp/400.css';
-import '@fontsource/ibm-plex-sans-jp/500.css';
-import '@fontsource/shippori-mincho/500.css';
+import '@fontsource-variable/bodoni-moda/opsz.css';
+import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource/shippori-mincho-b1/500.css';
+import '@fontsource/shippori-mincho-b1/700.css';
+import '@fontsource/zen-kaku-gothic-new/400.css';
+import '@fontsource/zen-kaku-gothic-new/500.css';
 import '../styles/global.css';
 import { asset, counterpart, href, t, type Locale } from '../lib/site';
 
@@ -56,6 +56,28 @@ const og = new URL(image ?? asset('og.png'), Astro.site).href;
     </script>
   </head>
   <body>
+    <svg class="filters-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <!--
+        Duotone: every portrait, engraving or photograph, is reduced to its
+        light and dark and mapped onto two inks so the set reads as one.
+      -->
+      <filter id="duo-light" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="0"></feColorMatrix>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.078 0.86"></feFuncR>
+          <feFuncG type="table" tableValues="0.106 0.88"></feFuncG>
+          <feFuncB type="table" tableValues="0.141 0.86"></feFuncB>
+        </feComponentTransfer>
+      </filter>
+      <filter id="duo-dark" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="0"></feColorMatrix>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.05 0.74"></feFuncR>
+          <feFuncG type="table" tableValues="0.066 0.78"></feFuncG>
+          <feFuncB type="table" tableValues="0.086 0.77"></feFuncB>
+        </feComponentTransfer>
+      </filter>
+    </svg>
     <a class="skip" href="#main">{locale === 'en' ? 'Skip to content' : '本文へ移動'}</a>
     <header class="masthead">
       <a class="wordmark" href={href(locale)} aria-label={s.site}>
