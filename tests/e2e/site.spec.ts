@@ -5,13 +5,13 @@ const visible = '[data-stage] > .reading:not([hidden])';
 
 test.describe('home', () => {
   test('shows exactly one quote of the day', async ({ page }) => {
-    await page.goto('/commonplace/');
+    await page.goto('/whosaid/');
     await expect(page.locator(visible)).toHaveCount(1);
     await expect(page.locator(`${visible} blockquote`)).not.toBeEmpty();
   });
 
   test('next and previous move through the quotes', async ({ page }) => {
-    await page.goto('/commonplace/');
+    await page.goto('/whosaid/');
     const first = await page.locator(visible).getAttribute('data-id');
     await page.locator('[data-step="1"]').click();
     const second = await page.locator(visible).getAttribute('data-id');
@@ -22,14 +22,14 @@ test.describe('home', () => {
 
   test('arrow keys step the reader', async ({ page, isMobile }) => {
     test.skip(isMobile, 'no keyboard on the phone profile');
-    await page.goto('/commonplace/');
+    await page.goto('/whosaid/');
     const first = await page.locator(visible).getAttribute('data-id');
     await page.keyboard.press('ArrowRight');
     await expect(page.locator(visible)).not.toHaveAttribute('data-id', first!);
   });
 
   test('a field filters the index and is kept in the URL', async ({ page }) => {
-    await page.goto('/commonplace/');
+    await page.goto('/whosaid/');
     const all = await page.locator('[data-rows] > .row:not([hidden])').count();
     await page.locator('button[data-field="science"]').click();
     const shown = page.locator('[data-rows] > .row:not([hidden])');
@@ -40,21 +40,21 @@ test.describe('home', () => {
 });
 
 test('the language switch lands on the same page', async ({ page }) => {
-  await page.goto('/commonplace/q/less-is-more/');
+  await page.goto('/whosaid/q/less-is-more/');
   await page.locator('a.lang').click();
-  await expect(page).toHaveURL(/\/commonplace\/ja\/q\/less-is-more\/$/);
+  await expect(page).toHaveURL(/\/whosaid\/ja\/q\/less-is-more\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
 });
 
 test('a short Japanese quote is set vertically on a wide screen', async ({ page, isMobile }) => {
   test.skip(isMobile, 'vertical setting is for wide screens');
-  await page.goto('/commonplace/ja/q/less-is-more/');
+  await page.goto('/whosaid/ja/q/less-is-more/');
   const mode = await page.locator('.said.tate blockquote').evaluate((el) => getComputedStyle(el).writingMode);
   expect(mode).toBe('vertical-rl');
 });
 
 test('nothing overflows the viewport sideways', async ({ page }) => {
-  for (const path of ['/commonplace/', '/commonplace/ja/', '/commonplace/people/', '/commonplace/about/']) {
+  for (const path of ['/whosaid/', '/whosaid/ja/', '/whosaid/people/', '/whosaid/about/']) {
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, path).toBeLessThanOrEqual(0);
@@ -62,7 +62,7 @@ test('nothing overflows the viewport sideways', async ({ page }) => {
 });
 
 test('every portrait loads', async ({ page }) => {
-  await page.goto('/commonplace/people/');
+  await page.goto('/whosaid/people/');
   const broken = await page
     .locator('img')
     .evaluateAll((imgs) => (imgs as HTMLImageElement[]).filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src));
@@ -70,23 +70,23 @@ test('every portrait loads', async ({ page }) => {
 });
 
 test('the link follows the quote on screen', async ({ page }) => {
-  await page.goto('/commonplace/');
+  await page.goto('/whosaid/');
   await page.locator('[data-step="1"]').click();
   const id = await page.locator(visible).getAttribute('data-id');
-  await expect(page.locator('[data-here]')).toHaveAttribute('href', `/commonplace/q/${id}/`);
+  await expect(page.locator('[data-here]')).toHaveAttribute('href', `/whosaid/q/${id}/`);
 });
 
 test('the source links to the Wikiquote page it was checked against', async ({ page }) => {
-  await page.goto('/commonplace/q/less-is-more/');
+  await page.goto('/whosaid/q/less-is-more/');
   await expect(page.locator('.source a')).toHaveAttribute('href', /^https:\/\/en\.wikiquote\.org\/wiki\//);
 });
 
 test('an unknown page answers with the 404 page', async ({ page }) => {
-  const res = await page.goto('/commonplace/nope/');
+  const res = await page.goto('/whosaid/nope/');
   expect(res?.status()).toBe(404);
 });
 
-for (const path of ['/commonplace/', '/commonplace/ja/', '/commonplace/people/', '/commonplace/q/less-is-more/', '/commonplace/about/']) {
+for (const path of ['/whosaid/', '/whosaid/ja/', '/whosaid/people/', '/whosaid/q/less-is-more/', '/whosaid/about/']) {
   test(`no axe violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();

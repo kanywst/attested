@@ -2,6 +2,6 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://kanywst.github.io',
-  base: '/commonplace',
+  base: '/whosaid',
   trailingSlash: 'always',
 });

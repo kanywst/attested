@@ -1,10 +1,10 @@
-# Commonplace
+# whosaid
 
-[![CI](https://github.com/kanywst/commonplace/actions/workflows/ci.yml/badge.svg)](https://github.com/kanywst/commonplace/actions/workflows/ci.yml)
+[![CI](https://github.com/kanywst/whosaid/actions/workflows/ci.yml/badge.svg)](https://github.com/kanywst/whosaid/actions/workflows/ci.yml)
 
 Quotes worth keeping, each traced to its source.
 
-<https://kanywst.github.io/commonplace/>
+<https://kanywst.github.io/whosaid/>
 
 Every quote has to appear on the speaker's English Wikiquote page, with a source, and not under Disputed or Misattributed. `npm run verify:quotes` checks all of them against the live pages, and a weekly workflow runs it again.
 
