@@ -1,0 +1,797 @@
+# Single source of truth for every quote on the site.
+#
+# people: one entry per speaker.
+#   slug       permanent id, used in URLs and for the portrait file name
+#   name       display name per locale
+#   field      key of `fields:` below
+#   life       years as shown on the site
+#   wikipedia  English Wikipedia title; the portrait comes from its lead image
+#   wikiquote  English Wikiquote title the quotes are checked against
+#   wikiquote_ja  optional Japanese Wikiquote title; Japanese originals are
+#              checked against it too
+#   focus      optional {x, y, zoom} portrait crop; see scripts/fetch-portraits.mjs
+#   image      optional Commons file name overriding the Wikipedia lead image
+#
+# quotes: one entry per quote, attached to a person.
+#   text.en    the English wording, exactly as on the cited source
+#   text.ja    Japanese. For a Japanese original this IS the original;
+#              otherwise it is our translation
+#   original   optional {lang, text} when the quote was not first said in
+#              English (shown under the translation)
+#   source     where it was said or written, per locale
+#   note       optional provenance note per locale (earlier uses, caveats)
+#   check      optional phrase to match on Wikiquote when text.en is a
+#              translation whose wording varies between editions
+
+fields:
+  science: { en: Science, ja: 科学 }
+  philosophy: { en: Philosophy, ja: 哲学 }
+  literature: { en: Literature, ja: 文学 }
+  art: { en: Art, ja: 美術 }
+  music: { en: Music, ja: 音楽 }
+  film: { en: Film, ja: 映画 }
+  business: { en: Business, ja: ビジネス }
+  technology: { en: Technology, ja: テクノロジー }
+  sports: { en: Sports, ja: スポーツ }
+  leadership: { en: Leadership, ja: リーダーシップ }
+  design: { en: Design, ja: デザイン }
+  strategy: { en: Strategy, ja: 兵法 }
+
+people:
+  - slug: richard-feynman
+    name: { en: Richard Feynman, ja: リチャード・ファインマン }
+    field: science
+    life: "1918–1988"
+    wikipedia: Richard_Feynman
+    wikiquote: Richard_Feynman
+    image: RichardFeynman-PaineMansionWoods1984 copyrightTamikoThiel bw.jpg
+  - slug: carl-sagan
+    name: { en: Carl Sagan, ja: カール・セーガン }
+    field: science
+    life: "1934–1996"
+    wikipedia: Carl_Sagan
+    wikiquote: Carl_Sagan
+    focus: { x: 0.43, y: 0.2, zoom: 1.6 }
+  - slug: isaac-newton
+    name: { en: Isaac Newton, ja: アイザック・ニュートン }
+    field: science
+    life: "1643–1727"
+    wikipedia: Isaac_Newton
+    wikiquote: Isaac_Newton
+  - slug: albert-einstein
+    name: { en: Albert Einstein, ja: アルベルト・アインシュタイン }
+    field: science
+    life: "1879–1955"
+    wikipedia: Albert_Einstein
+    wikiquote: Albert_Einstein
+  - slug: marie-curie
+    name: { en: Marie Curie, ja: マリー・キュリー }
+    field: science
+    life: "1867–1934"
+    wikipedia: Marie_Curie
+    wikiquote: Marie_Curie
+  - slug: socrates
+    name: { en: Socrates, ja: ソクラテス }
+    field: philosophy
+    life: "c. 470–399 BC"
+    wikipedia: Socrates
+    wikiquote: Socrates
+  - slug: friedrich-nietzsche
+    name: { en: Friedrich Nietzsche, ja: フリードリヒ・ニーチェ }
+    field: philosophy
+    life: "1844–1900"
+    wikipedia: Friedrich_Nietzsche
+    wikiquote: Friedrich_Nietzsche
+  - slug: seneca
+    name: { en: Seneca, ja: セネカ }
+    field: philosophy
+    life: "c. 4 BC–AD 65"
+    wikipedia: Seneca_the_Younger
+    wikiquote: Seneca_the_Younger
+  - slug: confucius
+    name: { en: Confucius, ja: 孔子 }
+    field: philosophy
+    life: "551–479 BC"
+    wikipedia: Confucius
+    wikiquote: Confucius
+  - slug: oscar-wilde
+    name: { en: Oscar Wilde, ja: オスカー・ワイルド }
+    field: literature
+    life: "1854–1900"
+    wikipedia: Oscar_Wilde
+    wikiquote: Oscar_Wilde
+  - slug: ernest-hemingway
+    name: { en: Ernest Hemingway, ja: アーネスト・ヘミングウェイ }
+    field: literature
+    life: "1899–1961"
+    wikipedia: Ernest_Hemingway
+    wikiquote: Ernest_Hemingway
+    focus: { x: 0.43, y: 0.25, zoom: 2 }
+  - slug: mark-twain
+    name: { en: Mark Twain, ja: マーク・トウェイン }
+    field: literature
+    life: "1835–1910"
+    wikipedia: Mark_Twain
+    wikiquote: Mark_Twain
+  - slug: antoine-de-saint-exupery
+    name: { en: Antoine de Saint-Exupéry, ja: アントワーヌ・ド・サン＝テグジュペリ }
+    field: literature
+    life: "1900–1944"
+    wikipedia: Antoine_de_Saint-Exupéry
+    wikiquote: Antoine_de_Saint-Exupéry
+  - slug: maya-angelou
+    name: { en: Maya Angelou, ja: マヤ・アンジェロウ }
+    field: literature
+    life: "1928–2014"
+    wikipedia: Maya_Angelou
+    wikiquote: Maya_Angelou
+  - slug: natsume-soseki
+    name: { en: Natsume Sōseki, ja: 夏目漱石 }
+    field: literature
+    life: "1867–1916"
+    wikipedia: Natsume_Sōseki
+    wikiquote: Natsume_Sōseki
+    wikiquote_ja: 夏目漱石
+  - slug: emily-dickinson
+    name: { en: Emily Dickinson, ja: エミリー・ディキンソン }
+    field: literature
+    life: "1830–1886"
+    wikipedia: Emily_Dickinson
+    wikiquote: Emily_Dickinson
+    focus: { x: 0.45, y: 0.21, zoom: 2 }
+  - slug: robert-frost
+    name: { en: Robert Frost, ja: ロバート・フロスト }
+    field: literature
+    life: "1874–1963"
+    wikipedia: Robert_Frost
+    wikiquote: Robert_Frost
+  - slug: matsuo-basho
+    name: { en: Matsuo Bashō, ja: 松尾芭蕉 }
+    field: literature
+    life: "1644–1694"
+    wikipedia: Matsuo_Bashō
+    wikiquote: Matsuo_Bashō
+  - slug: pablo-picasso
+    name: { en: Pablo Picasso, ja: パブロ・ピカソ }
+    field: art
+    life: "1881–1973"
+    wikipedia: Pablo_Picasso
+    wikiquote: Pablo_Picasso
+  - slug: vincent-van-gogh
+    name: { en: Vincent van Gogh, ja: フィンセント・ファン・ゴッホ }
+    field: art
+    life: "1853–1890"
+    wikipedia: Vincent_van_Gogh
+    wikiquote: Vincent_van_Gogh
+  - slug: katsushika-hokusai
+    name: { en: Katsushika Hokusai, ja: 葛飾北斎 }
+    field: art
+    life: "1760–1849"
+    wikipedia: Hokusai
+    wikiquote: Hokusai
+    focus: { x: 0.5, y: 0.2, zoom: 3 }
+    wikiquote_ja: 葛飾北斎
+  - slug: leonardo-da-vinci
+    name: { en: Leonardo da Vinci, ja: レオナルド・ダ・ヴィンチ }
+    field: art
+    life: "1452–1519"
+    wikipedia: Leonardo_da_Vinci
+    wikiquote: Leonardo_da_Vinci
+  - slug: bob-dylan
+    name: { en: Bob Dylan, ja: ボブ・ディラン }
+    field: music
+    life: "1941–"
+    wikipedia: Bob_Dylan
+    wikiquote: Bob_Dylan
+  - slug: john-lennon
+    name: { en: John Lennon, ja: ジョン・レノン }
+    field: music
+    life: "1940–1980"
+    wikipedia: John_Lennon
+    wikiquote: John_Lennon
+  - slug: leonard-bernstein
+    name: { en: Leonard Bernstein, ja: レナード・バーンスタイン }
+    field: music
+    life: "1918–1990"
+    wikipedia: Leonard_Bernstein
+    wikiquote: Leonard_Bernstein
+  - slug: akira-kurosawa
+    name: { en: Akira Kurosawa, ja: 黒澤明 }
+    field: film
+    life: "1910–1998"
+    wikipedia: Akira_Kurosawa
+    wikiquote: Akira_Kurosawa
+  - slug: charlie-chaplin
+    name: { en: Charlie Chaplin, ja: チャールズ・チャップリン }
+    field: film
+    life: "1889–1977"
+    wikipedia: Charlie_Chaplin
+    wikiquote: Charlie_Chaplin
+  - slug: alfred-hitchcock
+    name: { en: Alfred Hitchcock, ja: アルフレッド・ヒッチコック }
+    field: film
+    life: "1899–1980"
+    wikipedia: Alfred_Hitchcock
+    wikiquote: Alfred_Hitchcock
+  - slug: steve-jobs
+    name: { en: Steve Jobs, ja: スティーブ・ジョブズ }
+    field: business
+    life: "1955–2011"
+    wikipedia: Steve_Jobs
+    wikiquote: Steve_Jobs
+  - slug: peter-drucker
+    name: { en: Peter Drucker, ja: ピーター・ドラッカー }
+    field: business
+    life: "1909–2005"
+    wikipedia: Peter_Drucker
+    wikiquote: Peter_Drucker
+  - slug: warren-buffett
+    name: { en: Warren Buffett, ja: ウォーレン・バフェット }
+    field: business
+    life: "1930–"
+    wikipedia: Warren_Buffett
+    wikiquote: Warren_Buffett
+  - slug: soichiro-honda
+    name: { en: Soichiro Honda, ja: 本田宗一郎 }
+    field: business
+    life: "1906–1991"
+    wikipedia: Soichiro_Honda
+    wikiquote: Soichiro_Honda
+  - slug: alan-kay
+    name: { en: Alan Kay, ja: アラン・ケイ }
+    field: technology
+    life: "1940–"
+    wikipedia: Alan_Kay
+    wikiquote: Alan_Kay
+    focus: { x: 0.33, y: 0.4, zoom: 1.8 }
+  - slug: grace-hopper
+    name: { en: Grace Hopper, ja: グレース・ホッパー }
+    field: technology
+    life: "1906–1992"
+    wikipedia: Grace_Hopper
+    wikiquote: Grace_Hopper
+  - slug: ada-lovelace
+    name: { en: Ada Lovelace, ja: エイダ・ラブレス }
+    field: technology
+    life: "1815–1852"
+    wikipedia: Ada_Lovelace
+    wikiquote: Ada_Lovelace
+  - slug: alan-turing
+    name: { en: Alan Turing, ja: アラン・チューリング }
+    field: technology
+    life: "1912–1954"
+    wikipedia: Alan_Turing
+    wikiquote: Alan_Turing
+  - slug: donald-knuth
+    name: { en: Donald Knuth, ja: ドナルド・クヌース }
+    field: technology
+    life: "1938–"
+    wikipedia: Donald_Knuth
+    wikiquote: Donald_Knuth
+  - slug: muhammad-ali
+    name: { en: Muhammad Ali, ja: モハメド・アリ }
+    field: sports
+    life: "1942–2016"
+    wikipedia: Muhammad_Ali
+    wikiquote: Muhammad_Ali
+  - slug: michael-jordan
+    name: { en: Michael Jordan, ja: マイケル・ジョーダン }
+    field: sports
+    life: "1963–"
+    wikipedia: Michael_Jordan
+    wikiquote: Michael_Jordan
+  - slug: pele
+    name: { en: Pelé, ja: ペレ }
+    field: sports
+    life: "1940–2022"
+    wikipedia: Pelé
+    wikiquote: Pelé
+  - slug: bruce-lee
+    name: { en: Bruce Lee, ja: ブルース・リー }
+    field: sports
+    life: "1940–1973"
+    wikipedia: Bruce_Lee
+    wikiquote: Bruce_Lee
+    focus: { x: 0.46, y: 0.18, zoom: 2.5 }
+  - slug: nelson-mandela
+    name: { en: Nelson Mandela, ja: ネルソン・マンデラ }
+    field: leadership
+    life: "1918–2013"
+    wikipedia: Nelson_Mandela
+    wikiquote: Nelson_Mandela
+  - slug: mahatma-gandhi
+    name: { en: Mahatma Gandhi, ja: マハトマ・ガンディー }
+    field: leadership
+    life: "1869–1948"
+    wikipedia: Mahatma_Gandhi
+    wikiquote: Mahatma_Gandhi
+  - slug: martin-luther-king-jr
+    name: { en: Martin Luther King Jr., ja: マーティン・ルーサー・キング・ジュニア }
+    field: leadership
+    life: "1929–1968"
+    wikipedia: Martin_Luther_King_Jr.
+    wikiquote: Martin_Luther_King,_Jr.
+  - slug: winston-churchill
+    name: { en: Winston Churchill, ja: ウィンストン・チャーチル }
+    field: leadership
+    life: "1874–1965"
+    wikipedia: Winston_Churchill
+    wikiquote: Winston_Churchill
+  - slug: eleanor-roosevelt
+    name: { en: Eleanor Roosevelt, ja: エレノア・ルーズベルト }
+    field: leadership
+    life: "1884–1962"
+    wikipedia: Eleanor_Roosevelt
+    wikiquote: Eleanor_Roosevelt
+    focus: { x: 0.38, y: 0.23, zoom: 2 }
+  - slug: abraham-lincoln
+    name: { en: Abraham Lincoln, ja: エイブラハム・リンカーン }
+    field: leadership
+    life: "1809–1865"
+    wikipedia: Abraham_Lincoln
+    wikiquote: Abraham_Lincoln
+  - slug: dieter-rams
+    name: { en: Dieter Rams, ja: ディーター・ラムス }
+    field: design
+    life: "1932–"
+    wikipedia: Dieter_Rams
+    wikiquote: Dieter_Rams
+  - slug: charles-eames
+    name: { en: Charles Eames, ja: チャールズ・イームズ }
+    field: design
+    life: "1907–1978"
+    wikipedia: Charles_Eames
+    wikiquote: Charles_Eames
+  - slug: ludwig-mies-van-der-rohe
+    name: { en: Ludwig Mies van der Rohe, ja: ミース・ファン・デル・ローエ }
+    field: design
+    life: "1886–1969"
+    wikipedia: Ludwig_Mies_van_der_Rohe
+    wikiquote: Ludwig_Mies_van_der_Rohe
+  - slug: miyamoto-musashi
+    name: { en: Miyamoto Musashi, ja: 宮本武蔵 }
+    field: strategy
+    life: "c. 1584–1645"
+    wikipedia: Miyamoto_Musashi
+    wikiquote: Miyamoto_Musashi
+    focus: { x: 0.36, y: 0.2, zoom: 2.6 }
+    wikiquote_ja: 宮本武蔵
+  - slug: sun-tzu
+    name: { en: Sun Tzu, ja: 孫子 }
+    field: strategy
+    life: "c. 544–496 BC"
+    wikipedia: Sun_Tzu
+    wikiquote: Sun_Tzu
+
+quotes:
+  - id: dont-fool-yourself
+    person: richard-feynman
+    text:
+      en: "The first principle is that you must not fool yourself—and you are the easiest person to fool."
+      ja: "第一の原則は、自分をだまさないこと。そして、いちばんだましやすいのは自分自身だ。"
+    source: { en: "“Cargo Cult Science”, Caltech commencement address, 1974", ja: "「カーゴ・カルト・サイエンス」カリフォルニア工科大学卒業式講演、1974年" }
+    topics: [honesty, thinking]
+  - id: extraordinary-claims
+    person: carl-sagan
+    text:
+      en: "Extraordinary claims require extraordinary evidence."
+      ja: "途方もない主張には、途方もない証拠が要る。"
+    source: { en: "Broca’s Brain, chapter 5, 1979", ja: "『サイエンス・アドベンチャー』（原題 Broca’s Brain）第5章、1979年" }
+    topics: [thinking, evidence]
+  - id: shoulders-of-giants
+    person: isaac-newton
+    text:
+      en: "If I have seen further it is by standing on the shoulders of Giants."
+      ja: "私が遠くを見渡せたのだとすれば、それは巨人たちの肩に乗っていたからだ。"
+    note: { en: "The image goes back to Bernard of Chartres in the 12th century.", ja: "この比喩は12世紀のシャルトルのベルナルドゥスにさかのぼる。" }
+    source: { en: "Letter to Robert Hooke, 5 February 1675/76", ja: "ロバート・フックへの書簡、1676年2月5日（旧暦表記では1675年）" }
+    topics: [learning, humility]
+  - id: imagination-over-knowledge
+    person: albert-einstein
+    text:
+      en: "Imagination is more important than knowledge."
+      ja: "想像力は知識よりも大切だ。"
+    source: { en: "Interview in The Saturday Evening Post, 26 October 1929", ja: "『サタデー・イブニング・ポスト』インタビュー、1929年10月26日" }
+    topics: [creativity, thinking]
+  - id: remains-to-be-done
+    person: marie-curie
+    text:
+      en: "One never notices what has been done; one can only see what remains to be done."
+      ja: "人はやり終えたことには気づかない。目に入るのは、まだやり残していることだけだ。"
+    original: { lang: fr, text: "On ne fait jamais attention à ce qui a été fait ; on ne voit que ce qui reste à faire." }
+    source: { en: "Letter to her brother, 1894", ja: "兄への書簡、1894年" }
+    check: "what remains to be done"
+    topics: [work, persistence]
+  - id: unexamined-life
+    person: socrates
+    wikiquote: Apology_(Plato)
+    text:
+      en: "The unexamined life is not worth living."
+      ja: "吟味されない生に、生きる価値はない。"
+    original: { lang: grc, text: "ὁ δὲ ἀνεξέταστος βίος οὐ βιωτὸς ἀνθρώπῳ" }
+    source: { en: "Plato, Apology 38a", ja: "プラトン『ソクラテスの弁明』38a" }
+    topics: [thinking, life]
+  - id: why-to-live
+    person: friedrich-nietzsche
+    text:
+      en: "If we have our own why in life, we shall get along with almost any how."
+      ja: "自分の生きる「なぜ」を持つ者は、ほとんどどんな「いかに」にも耐えられる。"
+    original: { lang: de, text: "Hat man sein warum? des Lebens, so verträgt man sich fast mit jedem wie?" }
+    source: { en: "Twilight of the Idols, “Maxims and Arrows” 12, 1889", ja: "『偶像の黄昏』「箴言と矢」12、1889年" }
+    check: "own why in life"
+    topics: [purpose, life]
+  - id: postponing-life
+    person: seneca
+    text:
+      en: "While we are postponing, life speeds by."
+      ja: "先延ばしにしているあいだに、人生は駆け去っていく。"
+    original: { lang: la, text: "Dum differtur vita transcurrit." }
+    source: { en: "Letters to Lucilius, 1.2", ja: "『ルキリウスへの手紙』1.2" }
+    check: "life speeds by"
+    topics: [time, life]
+  - id: knowing-what-you-know
+    person: confucius
+    text:
+      en: "What you know, you know, what you don't know, you don't know. This is true knowledge."
+      ja: "知るを知るとなし、知らざるを知らずとなす。これ知るなり。"
+    original: { lang: zh, text: "知之為知之，不知為不知，是知也。" }
+    source: { en: "Analects 2.17", ja: "『論語』為政篇 第17章" }
+    check: "this is true knowledge"
+    topics: [learning, honesty]
+  - id: looking-at-the-stars
+    person: oscar-wilde
+    text:
+      en: "We are all in the gutter, but some of us are looking at the stars."
+      ja: "僕らはみんなどぶの中にいる。でも、そこから星を見上げている者もいる。"
+    source: { en: "Lady Windermere’s Fan, Act III, 1892", ja: "『ウィンダミア卿夫人の扇』第3幕、1892年" }
+    topics: [hope, life]
+  - id: strong-at-the-broken-places
+    person: ernest-hemingway
+    text:
+      en: "The world breaks everyone and afterward many are strong at the broken places."
+      ja: "世界は誰をも打ち砕く。そしてそのあと、多くの者が砕けたところで強くなる。"
+    source: { en: "A Farewell to Arms, chapter 34, 1929", ja: "『武器よさらば』第34章、1929年" }
+    topics: [resilience]
+  - id: moral-courage
+    person: mark-twain
+    text:
+      en: "It is curious that physical courage should be so common in the world, and moral courage so rare."
+      ja: "肉体的な勇気はこの世にありふれているのに、道徳的な勇気がこれほど稀なのは奇妙なことだ。"
+    source: { en: "Mark Twain in Eruption, ed. Bernard DeVoto, 1940", ja: "『マーク・トウェイン・イン・イラプション』バーナード・デヴォート編、1940年" }
+    topics: [courage]
+  - id: essential-is-invisible
+    person: antoine-de-saint-exupery
+    text:
+      en: "It is only with the heart that one can see rightly; what is essential is invisible to the eye."
+      ja: "心で見なくちゃ、ものごとはよく見えない。いちばん大切なことは、目に見えないんだ。"
+    original: { lang: fr, text: "On ne voit bien qu’avec le cœur. L’essentiel est invisible pour les yeux." }
+    source: { en: "The Little Prince, chapter 21, 1943", ja: "『星の王子さま』第21章、1943年" }
+    check: "invisible to the eye"
+    topics: [love, seeing]
+  - id: perfection-nothing-to-take-away
+    person: antoine-de-saint-exupery
+    text:
+      en: "In anything at all, perfection is finally attained not when there is no longer anything to add, but when there is no longer anything to take away."
+      ja: "何ごとにおいても、完璧が達成されるのは、付け加えるものがなくなったときではなく、取り去るものがなくなったときだ。"
+    original: { lang: fr, text: "Il semble que la perfection soit atteinte non quand il n’y a plus rien à ajouter, mais quand il n’y a plus rien à retrancher." }
+    source: { en: "Wind, Sand and Stars, chapter 3 “The Tool”, tr. Lewis Galantière, 1939", ja: "『人間の土地』第3章「飛行機」1939年" }
+    check: "no longer anything to take away"
+    topics: [simplicity, craft]
+  - id: cant-use-up-creativity
+    person: maya-angelou
+    text:
+      en: "You can’t use up creativity. The more you use, the more you have."
+      ja: "創造性は使い果たせない。使えば使うほど、湧いてくる。"
+    source: { en: "Interview, 1982; in Conversations with Maya Angelou, ed. Jeffrey M. Elliot, 1989", ja: "1982年のインタビュー。ジェフリー・M・エリオット編『Conversations with Maya Angelou』（1989年）所収" }
+    topics: [creativity]
+  - id: kusamakura
+    person: natsume-soseki
+    text:
+      en: "Use your intellect to guide you, and you will end up putting people off. Rely on your emotions, and you will forever be pushed around. Force your will on others, and you will live in constant tension. There is no getting around it—people are hard to live with."
+      ja: "智に働けば角が立つ。情に棹させば流される。意地を通せば窮屈だ。兎角に人の世は住みにくい。"
+    original: { lang: ja, text: "智に働けば角が立つ。情に棹させば流される。意地を通せば窮屈だ。兎角に人の世は住みにくい。" }
+    source: { en: "Kusamakura (The Three-Cornered World), opening lines, 1906", ja: "『草枕』冒頭、1906年" }
+    check: "putting people off"
+    topics: [life]
+  - id: hope-is-the-thing-with-feathers
+    person: emily-dickinson
+    text:
+      en: "“Hope” is the thing with feathers— That perches in the soul—"
+      ja: "「希望」は羽根をもつもの、魂にそっと止まっている。"
+    source: { en: "Poem 254 (Franklin 314), c. 1861", ja: "詩 254番（フランクリン版 314）1861年頃" }
+    check: "thing with feathers"
+    topics: [hope]
+  - id: it-goes-on
+    person: robert-frost
+    text:
+      en: "In three words I can sum up everything I've learned about life: it goes on."
+      ja: "人生について学んだことのすべてを三語でまとめられる。「それでも、続いていく」。"
+    source: { en: "Interview with Ray Josephs, 1954", ja: "レイ・ジョセフスによるインタビュー、1954年" }
+    check: "it goes on"
+    topics: [life, resilience]
+  - id: seek-what-they-sought
+    person: matsuo-basho
+    text:
+      en: "Seek not the paths of the ancients; seek that which the ancients sought."
+      ja: "古人の跡を求めず、古人の求めしところを求めよ。"
+    original: { lang: ja, text: "古人の跡を求めず、古人の求めしところを求めよ。" }
+    source: { en: "“Words by a Brushwood Gate”, farewell to Morikawa Kyoriku, 1693", ja: "「許六離別の詞（柴門の辞）」1693年" }
+    check: "seek that which the ancients sought"
+    topics: [craft, learning]
+  - id: art-is-a-lie
+    person: pablo-picasso
+    text:
+      en: "We all know that Art is not truth. Art is a lie that makes us realize truth."
+      ja: "芸術が真実でないことは誰でも知っている。芸術とは、真実を悟らせる嘘なのだ。"
+    source: { en: "“Picasso Speaks”, interview with Marius de Zayas, The Arts, May 1923", ja: "「ピカソは語る」マリウス・デ・サヤスによるインタビュー、『The Arts』1923年5月" }
+    check: "lie that makes us realize truth"
+    topics: [creativity, truth]
+  - id: series-of-small-things
+    person: vincent-van-gogh
+    text:
+      en: "Great things are not done by impulse, but by a series of small things brought together."
+      ja: "偉大なことは衝動ではなされない。小さなことの積み重ねによってなされるのだ。"
+    original: { lang: nl, text: "Het groote gebeurt niet zoo maar alleen bij impuls en is een aaneenschakeling van kleine dingen die aan elkaar gevoegd zijn." }
+    source: { en: "Letter to Theo van Gogh, 22 October 1882", ja: "弟テオへの書簡、1882年10月22日" }
+    check: "series of small things"
+    topics: [persistence, craft]
+  - id: before-seventy
+    person: katsushika-hokusai
+    text:
+      en: "All I have produced before the age of seventy is not worth taking into account."
+      ja: "七十年前画く所は実に取るに足ものなし。"
+    original: { lang: ja, text: "七十年前画く所は実に取るに足ものなし。" }
+    source: { en: "Postscript to One Hundred Views of Mount Fuji, vol. 1, 1834", ja: "『富嶽百景』初編 跋文、1834年" }
+    check: "before the age of seventy"
+    topics: [craft, persistence]
+  - id: iron-rusts
+    person: leonardo-da-vinci
+    text:
+      en: "Iron rusts from disuse; stagnant water loses its purity and in cold weather becomes frozen; even so does inaction sap the vigor of the mind."
+      ja: "鉄は使わなければ錆び、水はよどめば濁り、寒さの中では凍りつく。同じように、怠惰は精神の活力を奪う。"
+    source: { en: "Notebooks (Codex Atlanticus)", ja: "手稿（アトランティコ手稿）" }
+    check: "iron rusts from disuse"
+    topics: [work, thinking]
+  - id: busy-being-born
+    person: bob-dylan
+    text:
+      en: "He not busy being born is busy dying."
+      ja: "生まれ変わるのに忙しくない者は、死ぬのに忙しい。"
+    source: { en: "“It’s Alright, Ma (I’m Only Bleeding)”, 1965", ja: "「イッツ・オールライト・マ（アイム・オンリー・ブリーディング）」1965年" }
+    topics: [change, life]
+  - id: other-plans
+    person: john-lennon
+    text:
+      en: "Life is what happens to you while you're busy making other plans."
+      ja: "人生とは、ほかの計画を立てるのに忙しくしているあいだに起きることだ。"
+    source: { en: "“Beautiful Boy (Darling Boy)”, Double Fantasy, 1980", ja: "「ビューティフル・ボーイ」アルバム『ダブル・ファンタジー』1980年" }
+    check: "busy making other plans"
+    note: { en: "Similar lines were in print before Lennon sang it.", ja: "レノン以前にも、似た言い回しが活字になっている。" }
+    topics: [life, time]
+  - id: mystery-of-music
+    person: leonard-bernstein
+    text:
+      en: "So why do so many of us try to explain the beauty of music, thus depriving it of its mystery?"
+      ja: "それなのに、なぜ多くの人は音楽の美しさを説明しようとして、その神秘を奪ってしまうのだろう。"
+    source: { en: "The Unanswered Question (Norton Lectures), 1976", ja: "『答えのない質問』（ハーバード大学ノートン講義）1976年" }
+    check: "depriving it of its mystery"
+    topics: [beauty, mystery]
+  - id: cannot-be-honest-about-themselves
+    person: akira-kurosawa
+    text:
+      en: "Human beings are unable to be honest with themselves about themselves. They cannot talk about themselves without embellishing."
+      ja: "人間は、自分自身について正直になれない。自分のことを語るとき、どうしても飾ってしまう。"
+    source: { en: "Something Like an Autobiography, on Rashomon, tr. Audie E. Bock, 1982", ja: "『蝦蟇の油 ―自伝のようなもの―』の『羅生門』の章、1982年" }
+    check: "cannot talk about themselves without embellishing"
+    topics: [honesty, storytelling]
+  - id: close-up-long-shot
+    person: charlie-chaplin
+    text:
+      en: "Life is a tragedy when seen in close-up, but a comedy in long-shot."
+      ja: "人生はクローズアップで見れば悲劇だが、ロングショットで見れば喜劇だ。"
+    source: { en: "Quoted in The Guardian obituary, 28 December 1977", ja: "『ガーディアン』紙の追悼記事に引用、1977年12月28日" }
+    check: "comedy in long"
+    topics: [life, perspective]
+  - id: dull-bits-cut-out
+    person: alfred-hitchcock
+    text:
+      en: "Drama is life with the dull bits cut out."
+      ja: "ドラマとは、退屈なところを切り取った人生のことだ。"
+    source: { en: "Picture Parade, BBC, 5 July 1960", ja: "BBC『ピクチャー・パレード』1960年7月5日" }
+    check: "dull bits cut out"
+    topics: [craft, storytelling]
+  - id: someone-elses-life
+    person: steve-jobs
+    text:
+      en: "Your time is limited, so don't waste it living someone else's life."
+      ja: "あなたの時間は限られている。だから、他人の人生を生きて無駄にしてはいけない。"
+    source: { en: "Stanford University commencement address, 12 June 2005", ja: "スタンフォード大学卒業式スピーチ、2005年6月12日" }
+    topics: [time, purpose]
+  - id: efficiently-useless
+    person: peter-drucker
+    text:
+      en: "There is surely nothing quite so useless as doing with great efficiency what should not be done at all."
+      ja: "そもそもやるべきでないことを、きわめて効率よくやることほど無駄なことはない。"
+    source: { en: "“Managing for Business Effectiveness”, Harvard Business Review, May 1963", ja: "「事業の有効性のためのマネジメント」『ハーバード・ビジネス・レビュー』1963年5月号" }
+    check: "should not be done at all"
+    topics: [work, focus]
+  - id: price-and-value
+    person: warren-buffett
+    text:
+      en: "Price is what you pay; value is what you get."
+      ja: "価格はあなたが払うもの。価値はあなたが得るものだ。"
+    source: { en: "Letter to Berkshire Hathaway shareholders, 2008", ja: "バークシャー・ハサウェイ株主への手紙、2008年" }
+    check: "value is what you get"
+    topics: [money, thinking]
+  - id: one-percent-success
+    person: soichiro-honda
+    text:
+      en: "Success represents the 1% of your work which results only from the 99% that is called failure."
+      ja: "成功とは、失敗と呼ばれる99パーセントの仕事から生まれる、残り1パーセントのことだ。"
+    source: { en: "Quoted in Paul Callister, What Creates Jobs?, 1989", ja: "ポール・カリスター『What Creates Jobs?』（1989年）に引用" }
+    check: "99 that is called failure"
+    topics: [failure, persistence]
+  - id: invent-the-future
+    person: alan-kay
+    text:
+      en: "The best way to predict the future is to invent it."
+      ja: "未来を予測する最善の方法は、それを発明することだ。"
+    source: { en: "Meeting at Xerox PARC, 1971", ja: "ゼロックス・パロアルト研究所での会議、1971年" }
+    check: "predict the future is to invent it"
+    topics: [creativity, future]
+  - id: allergic-to-change
+    person: grace-hopper
+    text:
+      en: "Humans are allergic to change. They love to say, “We’ve always done it this way.” I try to fight that."
+      ja: "人間は変化アレルギーだ。「ずっとこのやり方でやってきた」と言いたがる。私はそれと戦っている。"
+    source: { en: "“The Wit and Wisdom of Grace Hopper”, OCLC Newsletter, 1987", ja: "「グレース・ホッパーの機知と知恵」『OCLC Newsletter』1987年" }
+    check: "humans are allergic to change"
+    topics: [change, courage]
+  - id: weaves-algebraical-patterns
+    person: ada-lovelace
+    text:
+      en: "The Analytical Engine weaves algebraical patterns just as the Jacquard-loom weaves flowers and leaves."
+      ja: "解析機関は、ジャカード織機が花や葉を織るように、代数のパターンを織りあげる。"
+    source: { en: "Notes on Menabrea’s “Sketch of the Analytical Engine”, Note A, 1843", ja: "メナブレア「解析機関の概要」への訳注、注A、1843年" }
+    check: "algebraical patterns"
+    topics: [creativity, future]
+  - id: short-distance-ahead
+    person: alan-turing
+    text:
+      en: "We can only see a short distance ahead, but we can see plenty there that needs to be done."
+      ja: "私たちに見通せるのはほんの少し先までだ。だが、そこにはやるべきことがたくさん見えている。"
+    source: { en: "“Computing Machinery and Intelligence”, Mind, 1950", ja: "「計算する機械と知性」『マインド』誌、1950年" }
+    check: "short distance ahead"
+    topics: [future, work]
+  - id: premature-optimization
+    person: donald-knuth
+    text:
+      en: "Premature optimization is the root of all evil."
+      ja: "早すぎる最適化は諸悪の根源だ。"
+    source: { en: "“Computer Programming as an Art”, Turing Award lecture, 1974", ja: "チューリング賞記念講演「芸術としてのコンピュータプログラミング」1974年" }
+    check: "root of all evil"
+    topics: [craft, focus]
+  - id: float-like-a-butterfly
+    person: muhammad-ali
+    text:
+      en: "Float like a butterfly, sting like a bee – his hands can’t hit what his eyes can’t see."
+      ja: "蝶のように舞い、蜂のように刺す。目に見えないものは、あいつの拳には打てない。"
+    source: { en: "Quoted in The Guardian, 5 June 2016", ja: "『ガーディアン』紙に引用、2016年6月5日" }
+    check: "sting like a bee"
+    topics: [confidence]
+  - id: why-i-succeed
+    person: michael-jordan
+    text:
+      en: "I've failed over and over and over again in my life. And that is why I succeed."
+      ja: "僕は人生で何度も、何度も、何度も失敗してきた。だからこそ成功できたんだ。"
+    source: { en: "Nike television commercial “Failure”, 1997", ja: "ナイキのテレビCM「Failure」1997年" }
+    check: "that is why i succeed"
+    topics: [failure, persistence]
+  - id: born-for-soccer
+    person: pele
+    text:
+      en: "I was born for soccer, just as Beethoven was born for music."
+      ja: "ベートーヴェンが音楽のために生まれたように、僕はサッカーのために生まれた。"
+    source: { en: "Quoted in Parton Keese, The Measure of Greatness, 1980", ja: "パートン・キース『The Measure of Greatness』（1980年）に引用" }
+    check: "born for soccer"
+    topics: [purpose, confidence]
+  - id: be-water
+    person: bruce-lee
+    text:
+      en: "Be water, my friend."
+      ja: "水になれ、友よ。"
+    source: { en: "Longstreet, episode “The Way of the Intercepting Fist”, 1971", ja: "テレビドラマ『鬼探偵ロングストリート』第1話、1971年" }
+    check: "be water, my friend"
+    topics: [change, mindset]
+  - id: education-is-the-weapon
+    person: nelson-mandela
+    text:
+      en: "Education is the most powerful weapon which you can use to change the world."
+      ja: "教育は、世界を変えるために使えるもっとも強力な武器だ。"
+    source: { en: "Speech at Madison Park High School, Boston, 23 June 1990", ja: "ボストン、マディソン・パーク高校での演説、1990年6月23日" }
+    check: "most powerful weapon"
+    topics: [learning, change]
+  - id: forgiveness-is-strength
+    person: mahatma-gandhi
+    text:
+      en: "The weak can never forgive. Forgiveness is the attribute of the strong."
+      ja: "弱い者ほど相手を許すことができない。許すということは、強さの証なのだ。"
+    source: { en: "Young India, 2 April 1931", ja: "『ヤング・インディア』1931年4月2日" }
+    check: "attribute of the strong"
+    topics: [forgiveness, strength]
+  - id: only-light
+    person: martin-luther-king-jr
+    text:
+      en: "Darkness cannot drive out darkness; only light can do that. Hate cannot drive out hate; only love can do that."
+      ja: "闇は闇を追い払えない。それができるのは光だけだ。憎しみは憎しみを追い払えない。それができるのは愛だけだ。"
+    source: { en: "“Loving Your Enemies”, sermon, Christmas 1957; published in Strength to Love, 1963", ja: "説教「汝の敵を愛せよ」1957年クリスマス。『汝の敵を愛せよ』（1963年）所収" }
+    check: "only light can do that"
+    topics: [love, hope]
+  - id: never-give-in
+    person: winston-churchill
+    text:
+      en: "Never give in, never give in, never, never, never, never—in nothing, great or small, large or petty—never give in except to convictions of honour and good sense."
+      ja: "決して屈するな。決して、決して、決して。大事でも小事でも、重大でも些細でも。名誉と良識に基づく信念に従うとき以外は、決して屈するな。"
+    source: { en: "Speech at Harrow School, 29 October 1941", ja: "ハロー校での演説、1941年10月29日" }
+    check: "never give in except to convictions of honour"
+    topics: [persistence, courage]
+  - id: thing-you-think-you-cannot-do
+    person: eleanor-roosevelt
+    text:
+      en: "You must do the thing you think you cannot do."
+      ja: "自分にはできないと思うことこそ、やらなければならない。"
+    source: { en: "You Learn by Living, 1960", ja: "『生きる姿勢について』1960年" }
+    check: "think you cannot do"
+    topics: [courage, action]
+  - id: house-divided
+    person: abraham-lincoln
+    text:
+      en: "A house divided against itself cannot stand."
+      ja: "内部で分裂した家は立ちゆかない。"
+    source: { en: "“House Divided” speech, Springfield, Illinois, 16 June 1858", ja: "「分かれたる家」演説、イリノイ州スプリングフィールド、1858年6月16日" }
+    check: "house divided against itself cannot stand"
+    topics: [unity]
+  - id: less-but-better
+    person: dieter-rams
+    text:
+      en: "Less, but better."
+      ja: "より少なく、しかしより良く。"
+    original: { lang: de, text: "Weniger, aber besser." }
+    source: { en: "His design motto; title of his book Weniger, aber besser, 1995", ja: "自身のデザイン哲学。著書『Weniger, aber besser（より少なく、しかしより良く）』1995年" }
+    check: "less, but better"
+    topics: [simplicity, craft]
+  - id: willingly-accepted-constraints
+    person: charles-eames
+    text:
+      en: "I have never been forced to accept compromises but I have willingly accepted constraints."
+      ja: "妥協を強いられたことは一度もない。だが、制約は進んで受け入れてきた。"
+    source: { en: "Interview in Domus, 1970", ja: "『ドムス』誌インタビュー、1970年" }
+    check: "willingly accepted constraints"
+    topics: [craft, design]
+  - id: less-is-more
+    person: ludwig-mies-van-der-rohe
+    text:
+      en: "Less is more."
+      ja: "少ないほど、豊かである。"
+    source: { en: "His design precept, adopted by 1947", ja: "1947年までに自らの設計の信条とした言葉" }
+    check: "less is more"
+    note: { en: "Robert Browning used the phrase in “Andrea del Sarto” (1855).", ja: "ロバート・ブラウニングが詩「アンドレア・デル・サルト」（1855年）ですでに使っている。" }
+    topics: [simplicity, design]
+  - id: living-hand
+    person: miyamoto-musashi
+    text:
+      en: "Fixedness means a dead hand. Pliability is a living hand."
+      ja: "いつくは死る手なり、いつかざるは生る手なり。"
+    original: { lang: ja, text: "いつくは死る手なり、いつかざるは生る手なり。" }
+    source: { en: "The Book of Five Rings, Water scroll, 1645", ja: "『五輪書』水之巻「太刀の持様の事」1645年" }
+    check: "pliability is a living hand"
+    topics: [change, mindset]
+  - id: know-the-enemy
+    person: sun-tzu
+    text:
+      en: "If you know the enemy and know yourself, you need not fear the result of a hundred battles."
+      ja: "彼を知り己を知れば、百戦殆うからず。"
+    original: { lang: zh, text: "知彼知己，百戰不殆。" }
+    source: { en: "The Art of War, chapter 3, tr. Lionel Giles", ja: "『孫子』謀攻篇" }
+    check: "hundred battles"
+    topics: [strategy, thinking]
